@@ -5,5 +5,5 @@ export default defineConfig({
   site: 'https://johnbhammer.com',
   output: 'static',
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: { format: 'directory', inlineStylesheets: 'never' },
 });
