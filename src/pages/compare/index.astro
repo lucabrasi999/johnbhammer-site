@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import Compare from '../../components/Compare.astro';
+import data from '../../data/comparisons.json';
+const items = [...data].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="Compare" description="Same data, different processing: my edit vs. Claude's edit">
+  <h1>My edit vs. Claude's edit</h1>
+  <p class="lede">The same raw data, processed two different ways. Drag the slider to compare.</p>
+  {items.map((c) => (
+    <section style="margin-top:2.5rem">
+      <h2>{c.title}</h2>
+      <p class="meta">{c.date}</p>
+      <Compare fileA={c.fileA} fileB={c.fileB} labelA={c.labelA} labelB={c.labelB} width={c.width} height={c.height} />
+      <p class="prose">{c.description} {c.notes}</p>
+    </section>
+  ))}
+</Base>

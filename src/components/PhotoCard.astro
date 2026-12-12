@@ -1,0 +1,9 @@
+---
+import { PHOTO_BASE } from '../data/site';
+interface Props { slug: string; title: string; file: string; width: number; height: number; target?: string; date?: string; }
+const { slug, title, file, width, height, target, date } = Astro.props;
+---
+<a class="card" href={`/gallery/${slug}/`}>
+  <img src={`${PHOTO_BASE}/${file}`} alt={title} width={width} height={height} loading="lazy" decoding="async" />
+  <div class="body"><h3>{title}</h3><div class="meta">{[target, date].filter(Boolean).join(' · ')}</div></div>
+</a>

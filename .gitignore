@@ -1,0 +1,23 @@
+node_modules/
+dist/
+.astro/
+.env
+.DS_Store
+# Photos live in S3, not Git. Only the placeholder images below are tracked.
+public/photos/*
+!public/photos/.gitkeep
+!public/photos/placeholder-*.svg
+# RAW and large image formats must never be committed
+*.CR2
+*.CR3
+*.NEF
+*.ARW
+*.DNG
+*.RAF
+*.ORF
+*.fit
+*.fits
+*.fts
+*.xisf
+*.tif
+*.tiff

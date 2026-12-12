@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PhotoCard from '../../components/PhotoCard.astro';
+import photos from '../../data/photos.json';
+const sorted = [...photos].sort((a, b) => b.date.localeCompare(a.date));
+---
+<Base title="Gallery" description="Astrophotography gallery">
+  <h1>Gallery</h1>
+  <p class="lede">Web-sized versions of my images. Full-resolution files are linked on each photo's page where available.</p>
+  <div class="grid">{sorted.map((p) => <PhotoCard {...p} />)}</div>
+</Base>

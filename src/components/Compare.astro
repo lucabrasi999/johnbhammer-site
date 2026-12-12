@@ -1,0 +1,20 @@
+---
+import { PHOTO_BASE } from '../data/site';
+interface Props { fileA: string; fileB: string; labelA: string; labelB: string; width: number; height: number; }
+const { fileA, fileB, labelA, labelB, width, height } = Astro.props;
+---
+<div class="compare" data-compare style={`aspect-ratio:${width}/${height}`}>
+  <img src={`${PHOTO_BASE}/${fileA}`} alt={labelA} width={width} height={height} loading="lazy" />
+  <div class="after"><img src={`${PHOTO_BASE}/${fileB}`} alt={labelB} width={width} height={height} loading="lazy" /></div>
+  <span class="tag a">{labelA}</span><span class="tag b">{labelB}</span>
+  <div class="handle"></div>
+  <input type="range" min="0" max="100" value="50" aria-label={`Slide between ${labelA} and ${labelB}`} />
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((el) => {
+    const input = el.querySelector('input')!;
+    const set = () => el.style.setProperty('--pos', input.value + '%');
+    input.addEventListener('input', set);
+    set();
+  });
+</script>

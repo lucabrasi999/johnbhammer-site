@@ -1,0 +1,15 @@
+[
+  {
+    "slug": "sample-comparison",
+    "title": "Sample: my edit vs. Claude's edit",
+    "description": "Same data, two processing approaches. Drag the slider to compare.",
+    "date": "2026-12-05",
+    "labelA": "My edit",
+    "labelB": "Claude's edit",
+    "fileA": "placeholder-compare-a.svg",
+    "fileB": "placeholder-compare-b.svg",
+    "width": 1600,
+    "height": 1067,
+    "notes": "Describe the processing steps for each version here: calibration, gradient removal, stretch, noise reduction, color."
+  }
+]

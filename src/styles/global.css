@@ -1,0 +1,63 @@
+:root {
+  --bg: #07090f;
+  --panel: #0e1220;
+  --line: #1d2540;
+  --text: #e6e9f2;
+  --muted: #9aa3bd;
+  --accent: #ffb454;
+  --max: 1100px;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.65 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: #ffd08a; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.25rem; }
+header.site { border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; padding-top: 1rem; padding-bottom: 1rem; }
+header.site .brand { font-weight: 700; font-size: 1.15rem; color: var(--text); text-decoration: none; letter-spacing: .02em; }
+header.site nav { display: flex; gap: 1.25rem; }
+header.site nav a { color: var(--muted); text-decoration: none; }
+header.site nav a:hover, header.site nav a[aria-current='page'] { color: var(--text); }
+main { padding: 2.5rem 0 4rem; min-height: 60vh; }
+footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; padding: 1.5rem 0 2.5rem; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .5rem; }
+.lede { color: var(--muted); font-size: 1.15rem; max-width: 46rem; }
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); margin-top: 1.5rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-decoration: none; color: var(--text); display: block; }
+.card:hover { border-color: #38446e; }
+.card img { aspect-ratio: 3/2; width: 100%; object-fit: cover; }
+.card .body { padding: .85rem 1rem 1rem; }
+.card h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.meta { color: var(--muted); font-size: .9rem; }
+.button { display: inline-block; background: var(--accent); color: #1a1205; font-weight: 600; padding: .55rem 1rem; border-radius: 8px; text-decoration: none; }
+.button:hover { background: #ffd08a; color: #1a1205; }
+.button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.post-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.post-list li { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.post-list a { font-size: 1.2rem; font-weight: 600; text-decoration: none; }
+.prose { max-width: 46rem; }
+.prose img { border-radius: 8px; margin: 1.5rem 0; }
+.prose pre { background: var(--panel); padding: 1rem; border-radius: 8px; overflow-x: auto; }
+.prose code { font-size: .92em; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1.25rem; margin: 1.25rem 0; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; }
+.hero { padding: 1rem 0 .5rem; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 3rem; }
+.section-head h2 { margin: 0; }
+/* before/after slider */
+.compare { position: relative; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); user-select: none; touch-action: pan-y; }
+.compare img { width: 100%; }
+.compare .after { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos, 50%)); }
+.compare .after img { height: 100%; object-fit: cover; }
+.compare .handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; background: var(--accent); pointer-events: none; }
+.compare .handle::after { content: '\2194'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--accent); color: #1a1205; border-radius: 50%; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; font-weight: 700; }
+.compare input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.compare .tag { position: absolute; top: .6rem; background: rgba(0,0,0,.6); padding: .15rem .6rem; border-radius: 6px; font-size: .85rem; pointer-events: none; }
+.compare .tag.a { left: .6rem; } .compare .tag.b { right: .6rem; }

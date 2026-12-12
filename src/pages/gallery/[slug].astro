@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { PHOTO_BASE } from '../../data/site';
+import photos from '../../data/photos.json';
+
+export function getStaticPaths() {
+  return photos.map((p) => ({ params: { slug: p.slug }, props: { photo: p } }));
+}
+const { photo } = Astro.props;
+---
+<Base title={photo.title} description={photo.caption} ogImage={new URL(`${PHOTO_BASE}/${photo.file}`, Astro.site).href}>
+  <p><a href="/gallery/">← Gallery</a></p>
+  <h1>{photo.title}</h1>
+  <img src={`${PHOTO_BASE}/${photo.file}`} alt={photo.title} width={photo.width} height={photo.height} style="border-radius:10px;border:1px solid var(--line)" />
+  <p class="lede">{photo.caption}</p>
+  <dl class="facts">
+    <dt>Target</dt><dd>{photo.target}</dd>
+    <dt>Date</dt><dd>{photo.date}</dd>
+    <dt>Equipment</dt><dd>{photo.equipment}</dd>
+    <dt>Exposure</dt><dd>{photo.exposure}</dd>
+  </dl>
+  {photo.rawUrl && <p><a class="button ghost" href={photo.rawUrl} rel="noopener" target="_blank">Download the RAW original</a></p>}
+</Base>

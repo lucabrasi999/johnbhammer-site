@@ -1,0 +1,41 @@
+[
+  {
+    "slug": "sample-nebula-one",
+    "title": "Sample Nebula One",
+    "file": "placeholder-1.svg",
+    "width": 1600,
+    "height": 1067,
+    "date": "2026-12-01",
+    "target": "Placeholder target",
+    "equipment": "Camera / telescope / mount go here",
+    "exposure": "e.g. 40 x 180 s",
+    "caption": "A placeholder image. Replace this entry with your first real photo.",
+    "rawUrl": null
+  },
+  {
+    "slug": "sample-nebula-two",
+    "title": "Sample Nebula Two",
+    "file": "placeholder-2.svg",
+    "width": 1600,
+    "height": 1067,
+    "date": "2026-12-02",
+    "target": "Placeholder target",
+    "equipment": "Camera / telescope / mount go here",
+    "exposure": "e.g. 60 x 120 s",
+    "caption": "Another placeholder. 'rawUrl' can hold a OneDrive share link or an S3 link to the RAW original.",
+    "rawUrl": null
+  },
+  {
+    "slug": "sample-starfield",
+    "title": "Sample Star Field",
+    "file": "placeholder-3.svg",
+    "width": 1600,
+    "height": 1067,
+    "date": "2026-12-03",
+    "target": "Placeholder target",
+    "equipment": "Camera / lens / tripod go here",
+    "exposure": "e.g. 25 x 30 s",
+    "caption": "A third placeholder.",
+    "rawUrl": null
+  }
+]
