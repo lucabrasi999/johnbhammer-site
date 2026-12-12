@@ -50,4 +50,4 @@ Set `draft: true` in the front matter to hide a post until it's ready.
 
 ## Deployment
 
-Planned: a GitHub Actions workflow that builds the site and syncs `dist/` to S3, then clears the CloudFront cache, signing in to AWS with short-lived OIDC credentials (no stored keys).
+Every push to `main` runs `.github/workflows/deploy.yml`: it builds the site, syncs `dist/` to S3 (leaving `photos/` alone), then clears the CloudFront cache. It signs in to AWS with short-lived OIDC credentials (no stored keys).

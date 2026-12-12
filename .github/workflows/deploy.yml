@@ -1,0 +1,62 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # needed for AWS OIDC sign-in
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  BUCKET: johnbhammer-site-971994966224
+  DISTRIBUTION_ID: E3V9A2S7SZXZT9
+  ROLE_ARN: arn:aws:iam::971994966224:role/johnbhammer-site-github-deploy
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+      - run: npm run build
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # Hashed assets first (long cache), then everything else (short cache).
+      - name: Sync assets
+        run: |
+          aws s3 sync dist/_astro "s3://$BUCKET/_astro" \
+            --cache-control "public,max-age=31536000,immutable"
+
+      - name: Sync pages (photos/ is managed separately and never deleted)
+        run: |
+          aws s3 sync dist "s3://$BUCKET" --delete \
+            --exclude "_astro/*" --exclude "photos/*" \
+            --cache-control "public,max-age=300"
+
+      - name: Sync placeholder images (never deletes uploaded photos)
+        run: |
+          aws s3 sync dist/photos "s3://$BUCKET/photos" \
+            --exclude "*" --include "placeholder-*" \
+            --cache-control "public,max-age=86400"
+
+      - name: Invalidate CloudFront
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "$DISTRIBUTION_ID" --paths "/*"
