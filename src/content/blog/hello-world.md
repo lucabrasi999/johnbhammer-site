@@ -2,6 +2,7 @@
 title: 'Hello, universe'
 description: 'Why I built this site, and how it is put together.'
 date: 2026-12-11
+category: other
 tags: ['site']
 ---
 Welcome. This site is built with [Astro](https://astro.build) and hosted on AWS (S3 and CloudFront), which keeps it fast and costs only a few dollars a year.

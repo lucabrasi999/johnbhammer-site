@@ -1,11 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
 ---
 <Base title="About" description="About this site">
   <h1>About</h1>
   <div class="prose">
     <p>Hi, I'm John. This site is where I share my astrophotography, the way I process it, and notes from learning along the way.</p>
     <p>One of the ongoing projects here is <a href="/compare/">my edit vs. Claude's edit</a>: I process a data set my way, then Claude, an AI assistant, processes the same data, and we compare the results.</p>
+    <p>You can also find my images on <a href={SITE.astrobin} rel="noopener">AstroBin</a>.</p>
     <p>Write something about your gear and how you got started here.</p>
   </div>
 </Base>

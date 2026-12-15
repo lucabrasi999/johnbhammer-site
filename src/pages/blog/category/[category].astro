@@ -1,0 +1,25 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostList from '../../../components/PostList.astro';
+import { getCollection } from 'astro:content';
+import { CATEGORIES } from '../../../data/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const used = Object.keys(CATEGORIES).filter((c) => all.some((p) => p.data.category === c));
+  return used.map((c) => ({
+    params: { category: c },
+    props: { posts: all.filter((p) => p.data.category === c), used },
+  }));
+}
+const { category } = Astro.params;
+const { posts, used } = Astro.props;
+---
+<Base title={`Blog: ${CATEGORIES[category]}`} description={`Blog posts in ${CATEGORIES[category]}`}>
+  <h1>Blog</h1>
+  <nav class="filters" aria-label="Categories">
+    <a href="/blog/">All</a>
+    {used.map((c) => <a href={`/blog/category/${c}/`} aria-current={c === category ? 'page' : undefined}>{CATEGORIES[c]}</a>)}
+  </nav>
+  <PostList posts={posts} />
+</Base>

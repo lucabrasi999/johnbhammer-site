@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PhotoCard from '../components/PhotoCard.astro';
+import PostList from '../components/PostList.astro';
 import { getCollection } from 'astro:content';
 import { SITE } from '../data/site';
 import photos from '../data/photos.json';
@@ -21,13 +22,5 @@ const latest = [...photos].sort((a, b) => b.date.localeCompare(a.date)).slice(0,
   <div class="grid">{latest.map((p) => <PhotoCard {...p} />)}</div>
 
   <div class="section-head"><h2>Latest posts</h2><a href="/blog/">All posts →</a></div>
-  <ul class="post-list">
-    {posts.map((p) => (
-      <li>
-        <a href={`/blog/${p.id}/`}>{p.data.title}</a>
-        <div class="meta">{p.data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</div>
-        <div>{p.data.description}</div>
-      </li>
-    ))}
-  </ul>
+  <PostList posts={posts} />
 </Base>

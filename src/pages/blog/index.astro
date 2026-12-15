@@ -1,17 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
 import { getCollection } from 'astro:content';
+import { CATEGORIES } from '../../data/site';
 const posts = (await getCollection('blog', (p) => !p.data.draft)).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const used = Object.keys(CATEGORIES).filter((c) => posts.some((p) => p.data.category === c));
 ---
-<Base title="Blog" description="Posts about astrophotography, processing and this site">
+<Base title="Blog" description="Posts about astrophotography, IT and this site">
   <h1>Blog</h1>
-  <ul class="post-list">
-    {posts.map((p) => (
-      <li>
-        <a href={`/blog/${p.id}/`}>{p.data.title}</a>
-        <div class="meta">{p.data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</div>
-        <div>{p.data.description}</div>
-      </li>
-    ))}
-  </ul>
+  {used.length > 1 && (
+    <nav class="filters" aria-label="Categories">
+      <a href="/blog/" aria-current="page">All</a>
+      {used.map((c) => <a href={`/blog/category/${c}/`}>{CATEGORIES[c]}</a>)}
+    </nav>
+  )}
+  <PostList posts={posts} />
 </Base>

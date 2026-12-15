@@ -51,3 +51,11 @@ Set `draft: true` in the front matter to hide a post until it's ready.
 ## Deployment
 
 Every push to `main` runs `.github/workflows/deploy.yml`: it builds the site, syncs `dist/` to S3 (leaving `photos/` alone), then clears the CloudFront cache. It signs in to AWS with short-lived OIDC credentials (no stored keys).
+
+## Blog images
+
+Images used inside blog posts live in `src/assets/blog/` and are referenced with a relative path (for example `../../assets/blog/photo.jpg`). Astro resizes and optimizes them at build time. Gallery photos are different: they stay out of Git and are uploaded to S3 under `photos/`.
+
+## Blog categories
+
+Each post needs `category:` in its front matter (`astro`, `it` or `other`). Add new categories in `src/data/site.ts`.

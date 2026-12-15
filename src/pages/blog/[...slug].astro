@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
+import { CATEGORIES } from '../../data/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', (p) => !p.data.draft);
@@ -13,7 +14,7 @@ const { Content } = await render(post);
   <p><a href="/blog/">← Blog</a></p>
   <article class="prose">
     <h1>{post.data.title}</h1>
-    <div class="meta">{post.data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</div>
+    <div class="meta">{post.data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })} · <a href={`/blog/category/${post.data.category}/`}>{CATEGORIES[post.data.category]}</a></div>
     <Content />
   </article>
 </Base>
