@@ -1,0 +1,18 @@
+# Keeps npm packages and the GitHub Actions used by the deploy workflow up to date.
+# Dependabot opens pull requests; nothing changes on the site until you merge one.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
