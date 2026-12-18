@@ -39,7 +39,7 @@ For the 2026 reprocess I used 93 of the 99 lights. I left out six that were soft
 
 ## 2023: still learning Siril
 
-[![NGC 7000, my 2023 edit: a dim, deep red nebula with dark dust lanes and many small stars](../../assets/blog/ngc7000-2023-original.jpg)](/photos/2023_original.png "Open the full-size original (PNG, 13 MB)")
+[![NGC 7000, my 2023 edit: a dim, deep red nebula with dark dust lanes and many small stars](../../assets/blog/ngc7000-2023-original.jpg)](/gallery/ngc7000-2023-original/ "View larger, with object labels")
 
 *My original 2023 processing, when I was still learning Siril. This version is heavily cropped, so it shows only part of the nebula.*
 
@@ -49,7 +49,7 @@ You can see the nebula, but the image is very dark.
 
 ## 2025: better with Siril, plus GraXpert
 
-[![NGC 7000, my 2025 reprocess: a brighter red and orange nebula filling the frame, with a dark dust lane at lower right](../../assets/blog/ngc7000-2025-reprocess.jpg)](/photos/2025_Reprocess.png "Open the full-size original (PNG, 45 MB)")
+[![NGC 7000, my 2025 reprocess: a brighter red and orange nebula filling the frame, with a dark dust lane at lower right](../../assets/blog/ngc7000-2025-reprocess.jpg)](/gallery/ngc7000-2025-reprocess/ "View larger, with object labels")
 
 *My 2025 reprocess of the same data.*
 
@@ -57,7 +57,7 @@ By 2025 I had become more comfortable with Siril, and I used some [GraXpert](htt
 
 ## 2026: reprocessed with Claude
 
-[![NGC 7000, my 2026 reprocess with Claude: a pink and gold nebula with a darker background and a dark dust lane at lower right](../../assets/blog/ngc7000-2026-reprocess-claude.jpg)](/photos/2026_Reprocess.png "Open the full-size original (PNG, 27 MB)")
+[![NGC 7000, my 2026 reprocess with Claude: a pink and gold nebula with a darker background and a dark dust lane at lower right](../../assets/blog/ngc7000-2026-reprocess-claude.jpg)](/gallery/ngc7000-2026-reprocess-claude/ "View larger, with object labels")
 
 *My 2026 reprocess with Claude. I still use Siril and GraXpert, but Claude does the heavy lifting, as I described in [How I process my astrophotography images](/blog/my-astrophotography-processing-tools/).*
 

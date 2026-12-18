@@ -52,7 +52,7 @@ Each photo has its own page at `/gallery/<slug>/`: a web-sized image, an optiona
    - `thumb` (file in `public/thumbs/`), `width` and `height` of the thumbnail
    - `view` (file in `src/assets/gallery/`)
    - `original` (the S3 file name, exactly as uploaded) and `originalInfo` (for example `PNG, 45 MB`)
-   - `astrobin` (optional): the link to the image on AstroBin. It adds a "View on AstroBin" button to the photo's page. Use `null` if there is none.
+   - `astrobin` (optional): the link to the image on AstroBin. It adds a "View on AstroBin" button to the photo's page, and the footer link on that page goes to this image instead of to the general AstroBin profile. Use `null` if there is none.
 
 ## Photos are not stored in Git
 

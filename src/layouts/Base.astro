@@ -2,8 +2,10 @@
 import '../styles/global.css';
 import { SITE } from '../data/site';
 
-interface Props { title?: string; description?: string; ogImage?: string; }
-const { title, description = SITE.tagline, ogImage } = Astro.props;
+// `astrobin`: a page about one image can pass that image's AstroBin URL, and the footer link
+// then goes straight to it instead of to the general AstroBin profile.
+interface Props { title?: string; description?: string; ogImage?: string; astrobin?: string; }
+const { title, description = SITE.tagline, ogImage, astrobin } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 const path = Astro.url.pathname;
 const nav = [
@@ -38,7 +40,7 @@ const nav = [
     </header>
     <main><div class="wrap"><slot /></div></main>
     <footer class="site">
-      <div class="wrap">© {new Date().getFullYear()} {SITE.author}. All images are copyrighted; please ask before reuse. · <a href={SITE.astrobin} rel="noopener">My AstroBin page</a></div>
+      <div class="wrap">© {new Date().getFullYear()} {SITE.author}. All images are copyrighted; please ask before reuse. · <a href={astrobin ?? SITE.astrobin} rel="noopener">{astrobin ? 'This image on AstroBin' : 'My AstroBin page'}</a></div>
     </footer>
   </body>
 </html>

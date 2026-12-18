@@ -49,7 +49,7 @@ const style = (o: any) =>
   `left:${(o.fx * 100).toFixed(2)}%;top:${(o.fy * 100).toFixed(2)}%;` +
   (o.large ? '' : `width:max(26px,${(o.diameter_frac * 100).toFixed(2)}%);`);
 ---
-<Base title={photo.title} description={photo.caption} ogImage={new URL(`/thumbs/${photo.thumb}`, Astro.site).href}>
+<Base title={photo.title} description={photo.caption} ogImage={new URL(`/thumbs/${photo.thumb}`, Astro.site).href} astrobin={photo.astrobin ?? undefined}>
   <p><a href="/gallery/">← Gallery</a></p>
   <h1>{photo.title}</h1>
   <p class="lede">{photo.caption}</p>
