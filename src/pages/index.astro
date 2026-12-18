@@ -1,15 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import PhotoCard from '../components/PhotoCard.astro';
 import PostList from '../components/PostList.astro';
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import { SITE } from '../data/site';
-import photos from '../data/photos.json';
+import triptych from '../assets/home/ngc7000-triptych.jpg';
 
 const posts = (await getCollection('blog', (p) => !p.data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
-const latest = [...photos].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
 ---
 <Base>
   <section class="hero">
@@ -18,8 +17,15 @@ const latest = [...photos].sort((a, b) => b.date.localeCompare(a.date)).slice(0,
     <p><a class="button" href="/gallery/">View the gallery</a> <a class="button ghost" href="/blog/">Read the blog</a></p>
   </section>
 
-  <div class="section-head"><h2>Latest images</h2><a href="/gallery/">All images →</a></div>
-  <div class="grid">{latest.map((p) => <PhotoCard {...p} />)}</div>
+  <div class="section-head"><h2>NGC 7000, three edits</h2><a href="/blog/ngc-7000-three-edits/">Read the post →</a></div>
+  <a class="featured" href="/blog/ngc-7000-three-edits/">
+    <Image
+      src={triptych}
+      alt="Three versions of NGC 7000, the North America Nebula, side by side: a dim red 2023 crop, an orange-red 2025 reprocess and a pink and gold 2026 reprocess"
+      loading="eager"
+    />
+  </a>
+  <p class="meta">The same July 2023 data, edited in 2023, 2025 and 2026.</p>
 
   <div class="section-head"><h2>Latest posts</h2><a href="/blog/">All posts →</a></div>
   <PostList posts={posts} />
