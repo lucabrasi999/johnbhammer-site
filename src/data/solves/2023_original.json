@@ -3,6 +3,8 @@
  "image": "2023_original.png",
  "image_sha256": "daee8017dbb8e38fe7b57a9ca6a8df1a797212e10d7f63aa112677d16dce1870",
  "hint_key": "66b34ff520e9d49e",
+ "catalogue_key": "dd02c73fcc353d83",
+ "logic": 2,
  "size_px": [
   2667,
   2768
@@ -22,10 +24,17 @@
  ],
  "north_angle_deg": -4.06,
  "mirrored": false,
- "catalogue": "OpenNGC (CC-BY-SA-4.0), https://github.com/mattiaverga/OpenNGC",
+ "catalogue": "OpenNGC (CC-BY-SA-4.0), https://github.com/mattiaverga/OpenNGC; Sharpless 1959, Lynds 1962 and 1965, Barnard 1927 via CDS VizieR",
  "objects": [
   {
    "name": "NGC 7000 (North America Nebula)",
+   "id": "NGC 7000",
+   "family": "NGC",
+   "aka": [
+    "C 20",
+    "LBN 373",
+    "Sh2-117"
+   ],
    "type": "HII",
    "size_arcmin": 120.0,
    "fx": 0.4748,
@@ -34,12 +43,63 @@
    "large": true
   },
   {
+   "name": "LBN 354",
+   "id": "LBN 354",
+   "family": "LBN",
+   "aka": [],
+   "type": "BrtN",
+   "size_arcmin": 60.0,
+   "fx": 0.7018,
+   "fy": 0.8442,
+   "diameter_frac": 0.6487,
+   "large": true
+  },
+  {
+   "name": "LBN 356",
+   "id": "LBN 356",
+   "family": "LBN",
+   "aka": [],
+   "type": "BrtN",
+   "size_arcmin": 50.0,
+   "fx": 0.4729,
+   "fy": 0.964,
+   "diameter_frac": 0.5406,
+   "large": true
+  },
+  {
+   "name": "LBN 349",
+   "id": "LBN 349",
+   "family": "LBN",
+   "aka": [],
+   "type": "BrtN",
+   "size_arcmin": 45.0,
+   "fx": 0.9458,
+   "fy": 0.9312,
+   "diameter_frac": 0.4865,
+   "large": true
+  },
+  {
    "name": "NGC 6997",
+   "id": "NGC 6997",
+   "family": "NGC",
+   "aka": [],
    "type": "Cl+N",
    "size_arcmin": 6.9,
    "fx": 0.7723,
    "fy": 0.0415,
    "diameter_frac": 0.0746,
+   "large": false
+  },
+  {
+   "name": "B 355",
+   "id": "B 355",
+   "family": "B",
+   "aka": [],
+   "type": "DrkN",
+   "size_arcmin": 5.0,
+   "fx": 0.4956,
+   "fy": 0.9683,
+   "diameter_frac": 0.0541,
    "large": false
   }
  ]

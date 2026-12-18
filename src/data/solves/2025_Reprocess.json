@@ -3,6 +3,8 @@
  "image": "2025_Reprocess.png",
  "image_sha256": "60b774894a9bd157b5ce0cf2f82931f5473dd0aabe2304d17493823cc73246c7",
  "hint_key": "66b34ff520e9d49e",
+ "catalogue_key": "dd02c73fcc353d83",
+ "logic": 2,
  "size_px": [
   3348,
   5226
@@ -22,10 +24,17 @@
  ],
  "north_angle_deg": -4.22,
  "mirrored": false,
- "catalogue": "OpenNGC (CC-BY-SA-4.0), https://github.com/mattiaverga/OpenNGC",
+ "catalogue": "OpenNGC (CC-BY-SA-4.0), https://github.com/mattiaverga/OpenNGC; Sharpless 1959, Lynds 1962 and 1965, Barnard 1927 via CDS VizieR",
  "objects": [
   {
    "name": "NGC 7000 (North America Nebula)",
+   "id": "NGC 7000",
+   "family": "NGC",
+   "aka": [
+    "C 20",
+    "LBN 373",
+    "Sh2-117"
+   ],
    "type": "HII",
    "size_arcmin": 120.0,
    "fx": 0.4293,
@@ -34,7 +43,96 @@
    "large": true
   },
   {
+   "name": "LDN 935",
+   "id": "LDN 935",
+   "family": "LDN",
+   "aka": [],
+   "type": "DrkN",
+   "size_arcmin": 101.6,
+   "fx": 0.6854,
+   "fy": 0.6778,
+   "diameter_frac": 0.8756,
+   "large": true
+  },
+  {
+   "name": "LBN 387",
+   "id": "LBN 387",
+   "family": "LBN",
+   "aka": [],
+   "type": "BrtN",
+   "size_arcmin": 80.0,
+   "fx": 0.3383,
+   "fy": 0.0285,
+   "diameter_frac": 0.6897,
+   "large": true
+  },
+  {
+   "name": "LBN 385",
+   "id": "LBN 385",
+   "family": "LBN",
+   "aka": [],
+   "type": "BrtN",
+   "size_arcmin": 70.0,
+   "fx": 0.0869,
+   "fy": 0.2597,
+   "diameter_frac": 0.6035,
+   "large": true
+  },
+  {
+   "name": "LBN 354",
+   "id": "LBN 354",
+   "family": "LBN",
+   "aka": [],
+   "type": "BrtN",
+   "size_arcmin": 60.0,
+   "fx": 0.6106,
+   "fy": 0.8475,
+   "diameter_frac": 0.5173,
+   "large": true
+  },
+  {
+   "name": "LDN 940",
+   "id": "LDN 940",
+   "family": "LDN",
+   "aka": [],
+   "type": "DrkN",
+   "size_arcmin": 26.3,
+   "fx": 0.8905,
+   "fy": 0.0909,
+   "diameter_frac": 0.2268,
+   "large": false
+  },
+  {
+   "name": "B 352",
+   "id": "B 352",
+   "family": "B",
+   "aka": [
+    "LDN 941"
+   ],
+   "type": "DrkN",
+   "size_arcmin": 22.0,
+   "fx": 0.5678,
+   "fy": 0.0058,
+   "diameter_frac": 0.1897,
+   "large": false
+  },
+  {
+   "name": "B 353",
+   "id": "B 353",
+   "family": "B",
+   "aka": [],
+   "type": "DrkN",
+   "size_arcmin": 9.0,
+   "fx": 0.5667,
+   "fy": 0.1444,
+   "diameter_frac": 0.0776,
+   "large": false
+  },
+  {
    "name": "NGC 6997",
+   "id": "NGC 6997",
+   "family": "NGC",
+   "aka": [],
    "type": "Cl+N",
    "size_arcmin": 6.9,
    "fx": 0.6666,
@@ -44,6 +142,9 @@
   },
   {
    "name": "NGC 6989",
+   "id": "NGC 6989",
+   "family": "NGC",
+   "aka": [],
    "type": "OCl",
    "size_arcmin": 5.4,
    "fx": 0.8723,
@@ -52,7 +153,22 @@
    "large": false
   },
   {
+   "name": "B 355",
+   "id": "B 355",
+   "family": "B",
+   "aka": [],
+   "type": "DrkN",
+   "size_arcmin": 5.0,
+   "fx": 0.4461,
+   "fy": 0.9132,
+   "diameter_frac": 0.0431,
+   "large": false
+  },
+  {
    "name": "NGC 6996",
+   "id": "NGC 6996",
+   "family": "NGC",
+   "aka": [],
    "type": "*Ass",
    "size_arcmin": null,
    "fx": 0.6463,

@@ -25,11 +25,20 @@ const objects: any[] = solved ? solve.objects ?? [] : [];
 
 const TYPES: Record<string, string> = {
   HII: 'HII region', Neb: 'Nebula', EmN: 'Emission nebula', RfN: 'Reflection nebula',
-  DrkN: 'Dark nebula', 'Cl+N': 'Cluster with nebulosity', OCl: 'Open cluster',
+  BrtN: 'Bright nebula', DrkN: 'Dark nebula', 'Cl+N': 'Cluster with nebulosity', OCl: 'Open cluster',
   GCl: 'Globular cluster', '*Ass': 'Asterism', G: 'Galaxy', GPair: 'Galaxy pair',
   GTrpl: 'Galaxy triplet', GGroup: 'Galaxy group', PN: 'Planetary nebula',
   SNR: 'Supernova remnant', Nova: 'Nova',
 };
+
+// Which catalogue an object comes from (older solve files have no "family": all NGC/IC then).
+const FAMILIES: Record<string, string> = {
+  NGC: 'NGC / IC', Sh2: 'Sharpless (Sh2)', LBN: 'Lynds bright nebula (LBN)',
+  LDN: 'Lynds dark nebula (LDN)', B: 'Barnard (B)',
+};
+const family = (o: any) => (o.family && FAMILIES[o.family] ? o.family : 'NGC');
+const legend = Object.keys(FAMILIES).filter((f) => objects.some((o) => family(o) === f));
+const hasExtra = objects.some((o) => family(o) !== 'NGC');
 
 let field: Record<string, string> | null = null;
 if (solved) {
@@ -44,7 +53,7 @@ if (solved) {
     'North': `${north}° ${turn} from straight up`,
   };
 }
-const cls = (o: any) => `marker ${o.large ? 'cross' : 'ring'}${o.fx > 0.55 ? ' flip' : ''}`;
+const cls = (o: any) => `marker fam-${family(o)} ${o.large ? 'cross' : 'ring'} ${o.fx > 0.55 ? 'pos-l' : 'pos-r'}`;
 const style = (o: any) =>
   `left:${(o.fx * 100).toFixed(2)}%;top:${(o.fy * 100).toFixed(2)}%;` +
   (o.large ? '' : `width:max(26px,${(o.diameter_frac * 100).toFixed(2)}%);`);
@@ -61,7 +70,7 @@ const style = (o: any) =>
     {objects.length > 0 && (
       <div class="overlay" aria-hidden="true">
         {objects.map((o) => (
-          <div class={cls(o)} style={style(o)}><span class="tag">{o.name}</span></div>
+          <div class={cls(o)} style={style(o)} data-pref={o.fx > 0.55 ? 'l' : 'r'}><span class="tag">{o.name}</span></div>
         ))}
       </div>
     )}
@@ -74,6 +83,11 @@ const style = (o: any) =>
     {photo.astrobin && <a class="button ghost" href={photo.astrobin} target="_blank" rel="noopener">View on AstroBin</a>}
   </p>
   {objects.length > 0 && <p class="meta hint">On a computer, hover over the image to see labels. On a phone, use the button.</p>}
+  {legend.length > 1 && (
+    <p class="legend meta">
+      {legend.map((f) => (<span class={`fam-${f}`}><i></i>{FAMILIES[f]}</span>))}
+    </p>
+  )}
 
   <dl class="facts">
     <dt>Target</dt><dd>{photo.target}</dd>
@@ -88,10 +102,10 @@ const style = (o: any) =>
       <h2>In this field</h2>
       <ul class="objects">
         {objects.map((o) => (
-          <li>{o.name}{TYPES[o.type] ? <span class="meta"> · {TYPES[o.type]}</span> : null}</li>
+          <li>{o.name}{TYPES[o.type] ? <span class="meta"> · {TYPES[o.type]}</span> : null}{o.aka?.length ? <span class="meta"> · also {o.aka.join(', ')}</span> : null}</li>
         ))}
       </ul>
-      <p class="meta">Plate solved with <a href="https://www.hnsky.org/astap.htm" rel="noopener">ASTAP</a>. Object positions from <a href="https://github.com/mattiaverga/OpenNGC" rel="noopener">OpenNGC</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>). The catalog lists NGC and IC objects only, so other named features in the frame are not labelled.</p>
+      <p class="meta">Plate solved with <a href="https://www.hnsky.org/astap.htm" rel="noopener">ASTAP</a>. Object positions from <a href="https://github.com/mattiaverga/OpenNGC" rel="noopener">OpenNGC</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>){hasExtra ? <>, and for the Sharpless, Lynds and Barnard objects from the catalogues served by <a href="https://doi.org/10.26093/cds/vizier" rel="noopener">VizieR at CDS, Strasbourg</a></> : null}. {hasExtra ? 'Only a selection of the catalogued objects is labelled, and Lynds bright nebula positions are approximate.' : 'The catalog lists NGC and IC objects only, so other named features in the frame are not labelled.'}</p>
     </>
   )}
   {photo.rawUrl && <p><a class="button ghost" href={photo.rawUrl} rel="noopener" target="_blank">Download the RAW original</a></p>}
@@ -110,6 +124,51 @@ const style = (o: any) =>
       btn.textContent = on ? 'Hide annotations' : 'Show annotations';
     });
   }
+
+  // Put each label on the side of its marker (right, left, below, above) where it overlaps
+  // the fewest other labels and markers and stays inside the picture.
+  if (viewer) {
+    const SIDES = ['pos-r', 'pos-l', 'pos-b', 'pos-t'];
+    type Box = { left: number; right: number; top: number; bottom: number };
+    const hit = (a: Box, b: Box) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+    const placeLabels = () => {
+      const v = viewer.getBoundingClientRect();
+      const markers = Array.from(viewer.querySelectorAll<HTMLElement>('.marker'));
+      const spots: Box[] = markers.map((m) => {
+        const r = m.getBoundingClientRect();
+        const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        return { left: cx - 9, right: cx + 9, top: cy - 9, bottom: cy + 9 };
+      });
+      const placed: Box[] = [];
+      markers.forEach((m, i) => {
+        const tag = m.querySelector<HTMLElement>('.tag');
+        if (!tag) return;
+        const first = m.dataset.pref === 'l' ? 'pos-l' : 'pos-r';
+        const order = [first, ...SIDES.filter((x) => x !== first)];
+        let best = first, bestScore = Infinity;
+        for (const side of order) {
+          m.classList.remove(...SIDES);
+          m.classList.add(side);
+          const r = tag.getBoundingClientRect();
+          const outside = r.left < v.left || r.right > v.right || r.top < v.top || r.bottom > v.bottom;
+          const score = placed.filter((p) => hit(p, r)).length * 10
+            + spots.filter((p, j) => j !== i && hit(p, r)).length * 10 + (outside ? 100 : 0);
+          if (score < bestScore) { best = side; bestScore = score; }
+          if (score === 0) break;
+        }
+        m.classList.remove(...SIDES);
+        m.classList.add(best);
+        placed.push(tag.getBoundingClientRect());
+      });
+    };
+    let queued = false;
+    const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; placeLabels(); }); } };
+    const img = viewer.querySelector('img');
+    if (img && !img.complete) img.addEventListener('load', later);
+    window.addEventListener('resize', later);
+    document.fonts?.ready.then(later);
+    later();
+  }
 </script>
 
 <style>
@@ -122,17 +181,27 @@ const style = (o: any) =>
   .overlay { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s; }
   .viewer.show .overlay { opacity: 1; }
   @media (hover: hover) and (pointer: fine) { .viewer:hover .overlay { opacity: 1; } }
-  .marker { position: absolute; transform: translate(-50%, -50%); }
-  .marker.ring { aspect-ratio: 1; border: 2px solid #ffd600; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+  .marker { position: absolute; transform: translate(-50%, -50%); --c: #ffd600; }
+  .fam-NGC { --c: #ffd600; }
+  .fam-Sh2 { --c: #ff7b7b; }
+  .fam-LBN { --c: #6fd6ff; }
+  .fam-LDN { --c: #b79cff; }
+  .fam-B { --c: #7dffa0; }
+  .marker.ring { aspect-ratio: 1; border: 2px solid var(--c); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
   .marker.cross { width: 28px; height: 28px; }
-  .marker.cross::before, .marker.cross::after { content: ''; position: absolute; background: #ffd600; box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+  .marker.cross::before, .marker.cross::after { content: ''; position: absolute; background: var(--c); box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
   .marker.cross::before { left: 0; right: 0; top: calc(50% - 1px); height: 2px; }
   .marker.cross::after { top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; }
-  .tag { position: absolute; top: 50%; left: calc(100% + 6px); transform: translateY(-50%); width: max-content; max-width: 10.5em; line-height: 1.2; color: #ffd600; font-size: .85rem; font-weight: 600; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 6px #000; }
+  .tag { position: absolute; top: 50%; left: calc(100% + 6px); transform: translateY(-50%); width: max-content; max-width: 10.5em; line-height: 1.2; color: var(--c); font-size: .85rem; font-weight: 600; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 6px #000; }
   @media (max-width: 520px) { .tag { font-size: .75rem; } }
-  .marker.flip .tag { left: auto; right: calc(100% + 6px); }
+  .marker.pos-l .tag { left: auto; right: calc(100% + 6px); }
+  .marker.pos-b .tag { left: 50%; top: calc(100% + 4px); transform: translateX(-50%); text-align: center; }
+  .marker.pos-t .tag { left: 50%; top: auto; bottom: calc(100% + 4px); transform: translateX(-50%); text-align: center; }
   .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 .25rem; }
   .hint { margin-top: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin: .25rem 0 0; }
+  .legend span { display: inline-flex; align-items: center; gap: .35rem; }
+  .legend i { width: .8rem; height: .8rem; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px rgba(0,0,0,.55); }
   .objects { padding-left: 1.2rem; }
   button.button { font: inherit; font-weight: 600; cursor: pointer; }
   .button[hidden] { display: none; }

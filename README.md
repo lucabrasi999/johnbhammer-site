@@ -58,7 +58,7 @@ Each photo has its own page at `/gallery/<slug>/`: a web-sized image, an optiona
 
 Only the small thumbnails (`public/thumbs/`), the web-sized viewer images (`src/assets/gallery/`), the small overlay files (`src/data/solves/`) and the placeholder images are in Git. Full-size originals, and especially RAW/FITS files, are ignored by `.gitignore` so the repository stays small and builds stay fast. They live in the private `johnbhammer-photos` repo and are uploaded to S3 by its Action. Set `PUBLIC_PHOTO_BASE` at build time to point the site at wherever they're served from (default: `/photos`).
 
-Object labels come from [OpenNGC](https://github.com/mattiaverga/OpenNGC) (CC BY-SA 4.0); each photo page credits it.
+Object labels come from [OpenNGC](https://github.com/mattiaverga/OpenNGC) (NGC, IC, Messier and Caldwell; CC BY-SA 4.0) and, for Sharpless, Lynds (bright and dark) and Barnard objects, from catalogues saved in the photos repo (`catalogues/`, from CDS VizieR). Each photo page credits them. Labels are coloured by catalogue (the colours are `.fam-*` rules in `src/pages/gallery/[slug].astro`), and the page moves each label to a free spot so labels do not cover each other. How many objects of each catalogue are shown is set in `tools/plate_solve.py` in the photos repo, not here.
 
 ## Deployment
 
