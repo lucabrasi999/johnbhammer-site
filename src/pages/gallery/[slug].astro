@@ -4,7 +4,10 @@ import { PHOTO_BASE } from '../../data/site';
 import photos from '../../data/photos.json';
 
 export function getStaticPaths() {
-  return photos.map((p) => ({ params: { slug: p.slug }, props: { photo: p } }));
+  // Photos with an `original` link straight to the full-size file, so they have no page of their own.
+  return (photos as any[])
+    .filter((p) => !p.original)
+    .map((p) => ({ params: { slug: p.slug }, props: { photo: p } }));
 }
 const { photo } = Astro.props;
 ---

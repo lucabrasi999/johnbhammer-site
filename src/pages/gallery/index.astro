@@ -6,6 +6,6 @@ const sorted = [...photos].sort((a, b) => b.date.localeCompare(a.date));
 ---
 <Base title="Gallery" description="Astrophotography gallery">
   <h1>Gallery</h1>
-  <p class="lede">Web-sized versions of my images. Full-resolution files are linked on each photo's page where available.</p>
+  <p class="lede">Thumbnails of my images. Click one to open the full-size original. These three are different edits of the same July 2023 data; <a href="/blog/ngc-7000-three-edits/">read about them</a>.</p>
   <div class="grid">{sorted.map((p) => <PhotoCard {...p} />)}</div>
 </Base>

@@ -1,9 +1,24 @@
 ---
 import { PHOTO_BASE } from '../data/site';
-interface Props { slug: string; title: string; file: string; width: number; height: number; target?: string; date?: string; }
-const { slug, title, file, width, height, target, date } = Astro.props;
+// Two kinds of photo:
+//  - `thumb` + `original`: a small thumbnail in public/thumbs/ that links straight to the
+//    full-size original in S3 (served from /photos/).
+//  - `file`: a web-sized image served from /photos/, linking to its own page in /gallery/<slug>/.
+interface Props {
+  slug: string; title: string; width: number; height: number;
+  file?: string; thumb?: string; original?: string; originalInfo?: string; alt?: string;
+  target?: string; date?: string;
+}
+const { slug, title, width, height, file, thumb, original, originalInfo, alt, target, date } = Astro.props;
+const href = original ? `${PHOTO_BASE}/${original}` : `/gallery/${slug}/`;
+const src = thumb ? `/thumbs/${thumb}` : `${PHOTO_BASE}/${file}`;
+const external = original ? { target: '_blank', rel: 'noopener' } : {};
 ---
-<a class="card" href={`/gallery/${slug}/`}>
-  <img src={`${PHOTO_BASE}/${file}`} alt={title} width={width} height={height} loading="lazy" decoding="async" />
-  <div class="body"><h3>{title}</h3><div class="meta">{[target, date].filter(Boolean).join(' · ')}</div></div>
+<a class="card" href={href} {...external}>
+  <img class={thumb ? 'thumb' : undefined} src={src} alt={alt ?? title} width={width} height={height} loading="lazy" decoding="async" />
+  <div class="body">
+    <h3>{title}</h3>
+    <div class="meta">{[target, date].filter(Boolean).join(' · ')}</div>
+    {original && <div class="meta">Open the full-size original{originalInfo ? ` (${originalInfo})` : ''}</div>}
+  </div>
 </a>

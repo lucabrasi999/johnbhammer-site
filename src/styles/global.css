@@ -32,6 +32,7 @@ h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .5rem; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-decoration: none; color: var(--text); display: block; }
 .card:hover { border-color: #38446e; }
 .card img { aspect-ratio: 3/2; width: 100%; object-fit: cover; }
+.card img.thumb { aspect-ratio: 4/5; }
 .card .body { padding: .85rem 1rem 1rem; }
 .card h3 { margin: 0 0 .25rem; font-size: 1.05rem; }
 .meta { color: var(--muted); font-size: .9rem; }

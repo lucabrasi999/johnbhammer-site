@@ -40,13 +40,13 @@ Set `draft: true` in the front matter to hide a post until it's ready.
 
 ### Adding a photo
 
-1. Export a web-sized JPEG or WebP (about 2000 px on the long side, 1-2 MB).
-2. Upload it to the photos location (see below) and add an entry to `src/data/photos.json`.
-3. Put a OneDrive or S3 link to the RAW original in `rawUrl`, or leave it `null`.
+1. Make a small thumbnail (a 4:5 JPEG, about 640 x 800 px) and save it in `public/thumbs/`.
+2. Upload the full-size original to the `photos/` folder of the S3 bucket (S3 console, drag and drop). The file keeps its name.
+3. Add an entry to `src/data/photos.json` with `thumb` (the thumbnail's file name), `original` (the S3 file name, exactly as uploaded), `originalInfo` (for example `PNG, 45 MB`) and `alt`. On the Gallery page, the thumbnail links straight to `/photos/<original>`.
 
 ## Photos are not stored in Git
 
-`public/photos/` only holds the placeholder images. Real photos, and especially RAW/FITS files, are ignored by `.gitignore` so the repository stays small and builds stay fast. They are uploaded to S3 separately. Set `PUBLIC_PHOTO_BASE` at build time to point the site at wherever they're served from (default: `/photos`).
+Only the small thumbnails (`public/thumbs/`) and the placeholder images are in Git. Full-size originals, and especially RAW/FITS files, are ignored by `.gitignore` so the repository stays small and builds stay fast. They are uploaded to S3 separately. Set `PUBLIC_PHOTO_BASE` at build time to point the site at wherever they're served from (default: `/photos`).
 
 ## Deployment
 
