@@ -1,0 +1,29 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/proc
+load ../results/Ha_stack
+crop 320 168 2276 2296
+save Ha
+load ../results/SII_stack
+crop 320 168 2276 2296
+save SII
+load ../results/OIII_all_stack
+crop 320 168 2276 2296
+save OIII_all
+load ../results/OIII_Aug_stack
+crop 320 168 2276 2296
+save OIII_Aug
+load ../results/OIII_Oct_stack
+crop 320 168 2276 2296
+save OIII_Oct
+load ../align/uvR_al
+crop 320 168 2276 2296
+save uvR
+load ../align/uvG_al
+crop 320 168 2276 2296
+save uvG
+load ../align/uvB_al
+crop 320 168 2276 2296
+save uvB
+close

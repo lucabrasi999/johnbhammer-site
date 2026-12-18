@@ -1,0 +1,38 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7023-work/test/O19_lights
+convert light -out=/Users/USER/NGC7023-work/test/O19_proc
+cd /Users/USER/NGC7023-work/test/O19_proc
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O19.fit -flat=/Users/USER/NGC7023-work/masters/flat_O18.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=O18_
+stack O18_light rej w 3 3 -norm=addscale -out=../test_O19_O18
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O19.fit -flat=/Users/USER/NGC7023-work/masters/flat_N7.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=N7_
+stack N7_light rej w 3 3 -norm=addscale -out=../test_O19_N7
+cd /Users/USER/NGC7023-work/test/O22_lights
+convert light -out=/Users/USER/NGC7023-work/test/O22_proc
+cd /Users/USER/NGC7023-work/test/O22_proc
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O22.fit -flat=/Users/USER/NGC7023-work/masters/flat_O22.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=O22_
+stack O22_light rej w 3 3 -norm=addscale -out=../test_O22_O22
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O22.fit -flat=/Users/USER/NGC7023-work/masters/flat_N7.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=N7_
+stack N7_light rej w 3 3 -norm=addscale -out=../test_O22_N7
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O22.fit -flat=/Users/USER/NGC7023-work/masters/flat_O18.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=O18_
+stack O18_light rej w 3 3 -norm=addscale -out=../test_O22_O18
+cd /Users/USER/NGC7023-work/test/O23_lights
+convert light -out=/Users/USER/NGC7023-work/test/O23_proc
+cd /Users/USER/NGC7023-work/test/O23_proc
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O23.fit -flat=/Users/USER/NGC7023-work/masters/flat_O23.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=O23_
+stack O23_light rej w 3 3 -norm=addscale -out=../test_O23_O23
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O23.fit -flat=/Users/USER/NGC7023-work/masters/flat_N7.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=N7_
+stack N7_light rej w 3 3 -norm=addscale -out=../test_O23_N7
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O23.fit -flat=/Users/USER/NGC7023-work/masters/flat_O18.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=O18_
+stack O18_light rej w 3 3 -norm=addscale -out=../test_O23_O18
+cd /Users/USER/NGC7023-work/test/O24_lights
+convert light -out=/Users/USER/NGC7023-work/test/O24_proc
+cd /Users/USER/NGC7023-work/test/O24_proc
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O24.fit -flat=/Users/USER/NGC7023-work/masters/flat_O24.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=O24_
+stack O24_light rej w 3 3 -norm=addscale -out=../test_O24_O24
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O24.fit -flat=/Users/USER/NGC7023-work/masters/flat_N7.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=N7_
+stack N7_light rej w 3 3 -norm=addscale -out=../test_O24_N7
+calibrate light -dark=/Users/USER/NGC7023-work/masters/dark_O24.fit -flat=/Users/USER/NGC7023-work/masters/flat_O18.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=O18_
+stack O18_light rej w 3 3 -norm=addscale -out=../test_O24_O18
+close

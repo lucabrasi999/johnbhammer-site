@@ -1,0 +1,10 @@
+# One common star alignment for every narrowband frame of both nights
+# order: Ha 1-100, SII 101-220, OIII(Ha-OIII filter) 221-320, OIII(SII-OIII filter) 321-440
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/all
+merge ../cal/ha/Ha_pp_ha ../cal/sii/Ha_pp_sii ../cal/ha/OIII_pp_ha ../cal/sii/OIII_pp_sii ALL
+register ALL -2pass
+seqapplyreg ALL
+close

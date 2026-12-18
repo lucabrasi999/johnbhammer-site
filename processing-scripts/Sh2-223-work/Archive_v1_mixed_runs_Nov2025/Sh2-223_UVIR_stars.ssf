@@ -1,0 +1,8 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work
+setext fit
+load UVIR_bge
+spcc "-oscsensor=Sony IMX533" "-oscfilter=UV/IR Block" "-osclpf=Full spectrum (no filter)" -catalog=gaia
+save UVIR_spcc
+starnet -stretch
+close

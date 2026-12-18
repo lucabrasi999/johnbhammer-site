@@ -1,0 +1,19 @@
+requires 1.4.0
+set32bits
+setext fit
+cd raw/biases
+convert bias -out=../../process
+cd ../flats
+convert flat -out=../../process
+cd ../darks
+convert dark -out=../../process
+cd ../../process
+stack bias rej w 3 3 -nonorm -out=bias_master
+calibrate flat -bias=bias_master
+stack pp_flat rej w 3 3 -norm=mul -out=flat_master
+stack dark rej w 3 3 -nonorm -out=dark_master
+cd ../raw/lights
+convert light -out=../../process
+cd ../../process
+calibrate light -dark=dark_master -flat=flat_master -cc=dark -cfa -equalize_cfa -debayer
+register pp_light -2pass

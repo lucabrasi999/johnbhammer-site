@@ -1,0 +1,10 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7822-work/fin_A
+load comb_ped.fit
+starnet -stretch
+cd /Users/USER/NGC7822-work/fin_B
+load comb_ped.fit
+starnet -stretch
+close

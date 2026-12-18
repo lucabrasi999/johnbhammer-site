@@ -1,0 +1,47 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7822-work/bias
+convert bias -out=/Users/USER/NGC7822-work/masters/proc_bias
+cd /Users/USER/NGC7822-work/masters/proc_bias
+stack bias rej w 3 3 -nonorm -out=../bias_master
+cd /Users/USER/NGC7822-work/nights/S2/darks
+convert dark -out=/Users/USER/NGC7822-work/masters/proc_dark_S2
+cd /Users/USER/NGC7822-work/masters/proc_dark_S2
+stack dark rej w 3 3 -nonorm -out=../dark_S2
+cd /Users/USER/NGC7822-work/nights/S2/flats
+convert flat -out=/Users/USER/NGC7822-work/masters/proc_flat_S2
+cd /Users/USER/NGC7822-work/masters/proc_flat_S2
+calibrate flat -bias=/Users/USER/NGC7822-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_S2
+cd /Users/USER/NGC7822-work/nights/S3/darks
+convert dark -out=/Users/USER/NGC7822-work/masters/proc_dark_S3
+cd /Users/USER/NGC7822-work/masters/proc_dark_S3
+stack dark rej w 3 3 -nonorm -out=../dark_S3
+cd /Users/USER/NGC7822-work/nights/S3/flats
+convert flat -out=/Users/USER/NGC7822-work/masters/proc_flat_S3
+cd /Users/USER/NGC7822-work/masters/proc_flat_S3
+calibrate flat -bias=/Users/USER/NGC7822-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_S3
+cd /Users/USER/NGC7822-work/nights/S4/darks
+convert dark -out=/Users/USER/NGC7822-work/masters/proc_dark_S4
+cd /Users/USER/NGC7822-work/masters/proc_dark_S4
+stack dark rej w 3 3 -nonorm -out=../dark_S4
+cd /Users/USER/NGC7822-work/nights/S4/flats
+convert flat -out=/Users/USER/NGC7822-work/masters/proc_flat_S4
+cd /Users/USER/NGC7822-work/masters/proc_flat_S4
+calibrate flat -bias=/Users/USER/NGC7822-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_S4
+cd /Users/USER/NGC7822-work/nights/S2/lights
+convert S2 -out=/Users/USER/NGC7822-work/proc/S2
+cd /Users/USER/NGC7822-work/proc/S2
+calibrate S2 -dark=/Users/USER/NGC7822-work/masters/dark_S2.fit -flat=/Users/USER/NGC7822-work/masters/flat_S2.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+cd /Users/USER/NGC7822-work/nights/S3/lights
+convert S3 -out=/Users/USER/NGC7822-work/proc/S3
+cd /Users/USER/NGC7822-work/proc/S3
+calibrate S3 -dark=/Users/USER/NGC7822-work/masters/dark_S3.fit -flat=/Users/USER/NGC7822-work/masters/flat_S3.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+cd /Users/USER/NGC7822-work/nights/S4/lights
+convert S4 -out=/Users/USER/NGC7822-work/proc/S4
+cd /Users/USER/NGC7822-work/proc/S4
+calibrate S4 -dark=/Users/USER/NGC7822-work/masters/dark_S4.fit -flat=/Users/USER/NGC7822-work/masters/flat_S4.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+close

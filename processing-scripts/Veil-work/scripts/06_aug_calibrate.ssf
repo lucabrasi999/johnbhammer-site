@@ -1,0 +1,15 @@
+# August 2025 (Ha-OIII dual band): calibration with night-matched flats, band split
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/input/aug/n1
+convert a1 -out=/Users/USER/Veil-work/aug/n1
+cd /Users/USER/Veil-work/aug/n1
+calibrate a1 -dark=../cal/master_dark -flat=../cal/master_flat_n1 -cc=dark 3 3 -cfa -equalize_cfa
+seqextract_HaOIII pp_a1 -resample=ha
+cd /Users/USER/Veil-work/input/aug/n2
+convert a2 -out=/Users/USER/Veil-work/aug/n2
+cd /Users/USER/Veil-work/aug/n2
+calibrate a2 -dark=../cal/master_dark -flat=../cal/master_flat_n2 -cc=dark 3 3 -cfa -equalize_cfa
+seqextract_HaOIII pp_a2 -resample=ha
+close

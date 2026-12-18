@@ -1,0 +1,6 @@
+requires 1.4.0
+cd /Users/USER/NGC7000-2023-work/gputest
+load crop
+pyscript GraXpert-AI.py -denoise -strength 0.8 -model 3.0.2
+save out_siril_gpu
+close

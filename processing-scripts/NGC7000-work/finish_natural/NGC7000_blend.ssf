@@ -1,0 +1,17 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/finish_natural
+load NGC7000_blend_final
+mirrorx
+save /Users/USER/NGC7000-work/results/NGC7000_blend_final
+savetif /Users/USER/NGC7000-work/results/NGC7000_blend_final
+savejpg /Users/USER/NGC7000-work/results/NGC7000_blend_final 95
+savepng /Users/USER/NGC7000-work/results/NGC7000_blend_final
+load NGC7000_blend_starless
+mirrorx
+save /Users/USER/NGC7000-work/results/NGC7000_blend_starless
+savetif /Users/USER/NGC7000-work/results/NGC7000_blend_starless
+savejpg /Users/USER/NGC7000-work/results/NGC7000_blend_starless 95
+savepng /Users/USER/NGC7000-work/results/NGC7000_blend_starless
+close

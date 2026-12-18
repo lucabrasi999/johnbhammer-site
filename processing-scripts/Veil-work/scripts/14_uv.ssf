@@ -1,0 +1,9 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/proc
+rgbcomp uvR uvG uvB -out=uv_rgb
+load uv_rgb
+platesolve 312.7,30.8 -focal=129 -pixelsize=3.76 -catalog=gaia
+pcc -catalog=gaia
+save uv_solved

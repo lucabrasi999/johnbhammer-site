@@ -1,0 +1,67 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7023-work/bias
+convert bias -out=/Users/USER/NGC7023-work/masters/proc_bias
+cd /Users/USER/NGC7023-work/masters/proc_bias
+stack bias rej w 3 3 -nonorm -out=../bias_master
+cd /Users/USER/NGC7023-work/nights/A18/darks
+convert dark -out=/Users/USER/NGC7023-work/masters/proc_dark_A18
+cd /Users/USER/NGC7023-work/masters/proc_dark_A18
+stack dark rej w 3 3 -nonorm -out=../dark_A18
+cd /Users/USER/NGC7023-work/nights/A19/darks
+convert dark -out=/Users/USER/NGC7023-work/masters/proc_dark_A19
+cd /Users/USER/NGC7023-work/masters/proc_dark_A19
+stack dark rej w 3 3 -nonorm -out=../dark_A19
+cd /Users/USER/NGC7023-work/nights/O19/darks
+convert dark -out=/Users/USER/NGC7023-work/masters/proc_dark_O19
+cd /Users/USER/NGC7023-work/masters/proc_dark_O19
+stack dark rej w 3 3 -nonorm -out=../dark_O19
+cd /Users/USER/NGC7023-work/nights/O22/darks
+convert dark -out=/Users/USER/NGC7023-work/masters/proc_dark_O22
+cd /Users/USER/NGC7023-work/masters/proc_dark_O22
+stack dark rej w 3 3 -nonorm -out=../dark_O22
+cd /Users/USER/NGC7023-work/nights/O23/darks
+convert dark -out=/Users/USER/NGC7023-work/masters/proc_dark_O23
+cd /Users/USER/NGC7023-work/masters/proc_dark_O23
+stack dark rej w 3 3 -nonorm -out=../dark_O23
+cd /Users/USER/NGC7023-work/nights/O24/darks
+convert dark -out=/Users/USER/NGC7023-work/masters/proc_dark_O24
+cd /Users/USER/NGC7023-work/masters/proc_dark_O24
+stack dark rej w 3 3 -nonorm -out=../dark_O24
+cd /Users/USER/NGC7023-work/nights/A18/flats
+convert flat -out=/Users/USER/NGC7023-work/masters/proc_flat_A18
+cd /Users/USER/NGC7023-work/masters/proc_flat_A18
+calibrate flat -bias=/Users/USER/NGC7023-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_A18
+cd /Users/USER/NGC7023-work/nights/A19/flats
+convert flat -out=/Users/USER/NGC7023-work/masters/proc_flat_A19
+cd /Users/USER/NGC7023-work/masters/proc_flat_A19
+calibrate flat -bias=/Users/USER/NGC7023-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_A19
+cd /Users/USER/NGC7023-work/flats_sets/O18
+convert flat -out=/Users/USER/NGC7023-work/masters/proc_flat_O18
+cd /Users/USER/NGC7023-work/masters/proc_flat_O18
+calibrate flat -bias=/Users/USER/NGC7023-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_O18
+cd /Users/USER/NGC7023-work/flats_sets/N7
+convert flat -out=/Users/USER/NGC7023-work/masters/proc_flat_N7
+cd /Users/USER/NGC7023-work/masters/proc_flat_N7
+calibrate flat -bias=/Users/USER/NGC7023-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_N7
+cd /Users/USER/NGC7023-work/nights/O22/flats
+convert flat -out=/Users/USER/NGC7023-work/masters/proc_flat_O22
+cd /Users/USER/NGC7023-work/masters/proc_flat_O22
+calibrate flat -bias=/Users/USER/NGC7023-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_O22
+cd /Users/USER/NGC7023-work/nights/O23/flats
+convert flat -out=/Users/USER/NGC7023-work/masters/proc_flat_O23
+cd /Users/USER/NGC7023-work/masters/proc_flat_O23
+calibrate flat -bias=/Users/USER/NGC7023-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_O23
+cd /Users/USER/NGC7023-work/nights/O24/flats
+convert flat -out=/Users/USER/NGC7023-work/masters/proc_flat_O24
+cd /Users/USER/NGC7023-work/masters/proc_flat_O24
+calibrate flat -bias=/Users/USER/NGC7023-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_O24
+close

@@ -1,0 +1,34 @@
+############################################################
+# Sh2-223 Ha-OIII: stage 2c  (run after Sh2-223_HaOIII_align_starless.ssf)
+# HOO palette from the ALIGNED starless images, gentle star layer, recompose.
+# Fast (seconds): safe to rerun while tuning the numbers marked TUNE.
+############################################################
+requires 1.4.0
+cd /Users/USER/Sh2-223-work
+setext fit
+
+# Starless nebula: Ha -> R, OIII -> G and B, then first-pass autostretch
+rgbcomp Ha_starless_dn OIII_starless_dn OIII_starless_dn -out=HOO_starless_linear
+load HOO_starless_linear
+# Crop 100 px off every edge (stack edge gradients); images are 2987 x 2993
+crop 100 100 2787 2793
+save HOO_starless_linear_crop
+autostretch
+save HOO_starless
+
+# Stars: remove the noise floor of the star masks, then a gentle asinh stretch
+rgbcomp align/starmask_r_ch_00001 align/starmask_r_ch_00002 align/starmask_r_ch_00002 -out=HOO_stars_linear
+load HOO_stars_linear
+crop 100 100 2787 2793
+save HOO_stars_linear_crop
+pm "max($HOO_stars_linear_crop$ - 0.003, 0)"
+asinh 100
+save HOO_stars
+
+# Recompose (screen blend)
+load HOO_starless
+pm "1 - (1 - $HOO_starless$) * (1 - $HOO_stars$)"
+save HOO_final
+savetif HOO_final
+savejpg HOO_final 95
+close

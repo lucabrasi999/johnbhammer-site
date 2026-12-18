@@ -1,0 +1,9 @@
+requires 1.4.0
+cd /Users/USER/Veil-work/results
+load Veil_Combined_final
+savepng "/Users/USER/Library/CloudStorage/OneDrive-Personal/Astrophotography/Veil Nebula 2025/Siril Dec 2026/Veil_Combined_final"
+load Veil_Combined_softer_final
+savepng "/Users/USER/Library/CloudStorage/OneDrive-Personal/Astrophotography/Veil Nebula 2025/Siril Dec 2026/Veil_Combined_softer_final"
+load Veil_Combined_halfway_final
+savepng "/Users/USER/Library/CloudStorage/OneDrive-Personal/Astrophotography/Veil Nebula 2025/Siril Dec 2026/Veil_Combined_halfway_final"
+close

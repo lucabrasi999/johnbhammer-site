@@ -1,0 +1,28 @@
+# August masters (night-matched flats) and the UV/IR colour stack
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/input/aug/biases
+convert bias -out=/Users/USER/Veil-work/aug/cal
+cd /Users/USER/Veil-work/input/aug/darks
+convert dark -out=/Users/USER/Veil-work/aug/cal
+cd /Users/USER/Veil-work/input/aug/flats_n1
+convert flatn1 -out=/Users/USER/Veil-work/aug/cal
+cd /Users/USER/Veil-work/input/aug/flats_n2
+convert flatn2 -out=/Users/USER/Veil-work/aug/cal
+cd /Users/USER/Veil-work/aug/cal
+stack bias rej 3 3 -nonorm -out=master_bias
+stack dark rej 3 3 -nonorm -out=master_dark
+calibrate flatn1 -bias=master_bias
+stack pp_flatn1 rej 3 3 -norm=mul -out=master_flat_n1_raw
+calibrate flatn2 -bias=master_bias
+stack pp_flatn2 rej 3 3 -norm=mul -out=master_flat_n2
+
+cd /Users/USER/Veil-work/input/uvir/biases
+convert bias -out=/Users/USER/Veil-work/uvir/cal
+cd /Users/USER/Veil-work/input/uvir/darks
+convert dark -out=/Users/USER/Veil-work/uvir/cal
+cd /Users/USER/Veil-work/uvir/cal
+stack bias rej 3 3 -nonorm -out=master_bias
+stack dark rej 3 3 -nonorm -out=master_dark
+close

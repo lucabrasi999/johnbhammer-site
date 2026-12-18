@@ -1,0 +1,8 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7822-work/reg_all
+link all -out=/Users/USER/NGC7822-work/reg_all_seq
+cd /Users/USER/NGC7822-work/reg_all_seq
+register all_ -2pass
+close

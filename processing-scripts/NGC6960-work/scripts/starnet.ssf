@@ -1,0 +1,7 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC6960-work/fin
+load comb_ped.fit
+starnet -stretch
+close

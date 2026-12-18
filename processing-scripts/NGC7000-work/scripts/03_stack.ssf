@@ -1,0 +1,14 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/all/sel_Ha
+stack Ha_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/NGC7000-work/results/Ha_stack
+cd /Users/USER/NGC7000-work/all/sel_SII
+stack SII_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/NGC7000-work/results/SII_stack
+cd /Users/USER/NGC7000-work/all/sel_OIII_HaF
+stack OIII_HaF_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/NGC7000-work/results/OIII_HaF_stack
+cd /Users/USER/NGC7000-work/all/sel_OIII_SIIF
+stack OIII_SIIF_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/NGC7000-work/results/OIII_SIIF_stack
+cd /Users/USER/NGC7000-work/all/sel_OIII_all
+stack OIII_all_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/NGC7000-work/results/OIII_all_stack
+close

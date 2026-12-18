@@ -1,0 +1,7 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work
+setext fit
+load HaRGB/components/UVIR_stars_linear_aligned
+platesolve 05:19:45,+41:34:00 -focal=129 -pixelsize=3.76 -catalog=gaia -noflip -force
+save HaRGB/components/UVIR_stars_solved
+close

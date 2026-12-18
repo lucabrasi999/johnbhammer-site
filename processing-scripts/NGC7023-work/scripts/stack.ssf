@@ -1,0 +1,58 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7023-work/reg_oct_seq
+unselect oct_ 33 33
+unselect oct_ 34 34
+unselect oct_ 38 38
+unselect oct_ 39 39
+unselect oct_ 40 40
+unselect oct_ 41 41
+unselect oct_ 43 43
+unselect oct_ 49 49
+unselect oct_ 50 50
+unselect oct_ 53 53
+unselect oct_ 54 54
+unselect oct_ 55 55
+unselect oct_ 56 56
+unselect oct_ 57 57
+unselect oct_ 58 58
+unselect oct_ 59 59
+unselect oct_ 60 60
+unselect oct_ 111 111
+unselect oct_ 119 119
+unselect oct_ 128 128
+unselect oct_ 129 129
+unselect oct_ 132 132
+unselect oct_ 163 163
+unselect oct_ 164 164
+unselect oct_ 174 174
+unselect oct_ 177 177
+unselect oct_ 215 215
+seqapplyreg oct_ -framing=min -filter-included
+stack r_oct_ rej w 3 3 -norm=addscale -weight=noise -filter-included -32b -out=/Users/USER/NGC7023-work/stack_oct
+cd /Users/USER/NGC7023-work/reg_aug_seq
+unselect aug_ 3 3
+unselect aug_ 4 4
+unselect aug_ 51 51
+unselect aug_ 62 62
+unselect aug_ 69 69
+unselect aug_ 72 72
+unselect aug_ 73 73
+unselect aug_ 74 74
+unselect aug_ 75 75
+unselect aug_ 76 76
+unselect aug_ 77 77
+unselect aug_ 126 126
+unselect aug_ 127 127
+unselect aug_ 128 128
+unselect aug_ 129 129
+unselect aug_ 130 130
+unselect aug_ 131 131
+unselect aug_ 132 132
+unselect aug_ 133 133
+unselect aug_ 134 134
+unselect aug_ 135 135
+seqapplyreg aug_ -framing=min -filter-included
+stack r_aug_ rej w 3 3 -norm=addscale -weight=noise -filter-included -32b -out=/Users/USER/NGC7023-work/stack_aug
+close

@@ -1,0 +1,9 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work/Proc_v3/out
+load UVIR_stars_only_lin
+crop 12 24 2833 2799
+asinh 60
+save UVIR_stars_c_st
+pm "min($SHO_starless_hp_v3$ + 0.85 * $UVIR_stars_c_st$, 1)"
+save SHO_with_stars_v3
+savejpg SHO_with_stars_v3 95

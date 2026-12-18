@@ -1,0 +1,14 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/all/sel_Ha
+stack Ha_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/Veil-work/results/Ha_stack
+cd /Users/USER/Veil-work/all/sel_SII
+stack SII_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/Veil-work/results/SII_stack
+cd /Users/USER/Veil-work/all/sel_OIII_Aug
+stack OIII_Aug_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/Veil-work/results/OIII_Aug_stack
+cd /Users/USER/Veil-work/all/sel_OIII_Oct
+stack OIII_Oct_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/Veil-work/results/OIII_Oct_stack
+cd /Users/USER/Veil-work/all/sel_OIII_all
+stack OIII_all_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/Veil-work/results/OIII_all_stack
+close

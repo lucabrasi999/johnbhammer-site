@@ -1,0 +1,33 @@
+# NGC7000_deeper_red_no_green with nebula red -10%, green +15%, blue +15%
+# (weighted by wW, so the dark sky and the stars are not changed)
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/finish_NGC7000_deeper_red_no_green
+pm "min($wR$ * (1 - 0.10 * $wW$), 1)"
+save xR
+pm "min($wG$ * (1 + 0.15 * $wW$), 1)"
+save xG
+pm "min($wB$ * (1 + 0.15 * $wW$), 1)"
+save xB
+rgbcomp xR xG xB -out=x_starless
+load /Users/USER/NGC7000-work/proc/stars_nogreen
+split stR stG stB
+pm "1 - (1 - $xR$) * (1 - 0.75 * $stR$)"
+save xfR
+pm "1 - (1 - $xG$) * (1 - 0.75 * $stG$)"
+save xfG
+pm "1 - (1 - $xB$) * (1 - 0.75 * $stB$)"
+save xfB
+rgbcomp xfR xfG xfB -out=x_final
+load x_final
+mirrorx
+save /Users/USER/NGC7000-work/results/NGC7000_deeper_red_blue_green_15_final
+savetif /Users/USER/NGC7000-work/results/NGC7000_deeper_red_blue_green_15_final
+savejpg /Users/USER/NGC7000-work/results/NGC7000_deeper_red_blue_green_15_final 95
+savepng /Users/USER/NGC7000-work/results/NGC7000_deeper_red_blue_green_15_final
+load x_starless
+mirrorx
+save /Users/USER/NGC7000-work/results/NGC7000_deeper_red_blue_green_15_starless
+savetif /Users/USER/NGC7000-work/results/NGC7000_deeper_red_blue_green_15_starless
+close

@@ -1,0 +1,78 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/finish_NGC7000
+load /Users/USER/NGC7000-work/gx/Ha_dn.fits
+save in_Ha
+pm "min(max(($in_Ha$ - 0.0011016) * 161.502 + 0.04, 0), 1)"
+mtf 0.012 0.14 1
+save nHa
+load /Users/USER/NGC7000-work/gx/SII_dn.fits
+save in_SII
+pm "min(max(($in_SII$ - 0.0014765) * 644.195 + 0.04, 0), 1)"
+mtf 0.012 0.14 1
+save nSII
+load /Users/USER/NGC7000-work/gx/OIII_all_dn.fits
+save in_OIII
+pm "min(max(($in_OIII$ - 0.0027353) * 305.738 + 0.04, 0), 1)"
+mtf 0.012 0.14 1
+save nOIII
+load /Users/USER/NGC7000-work/gx/Ha_dn.fits
+gauss 8
+save glow_lin
+pm "min(max(($glow_lin$ - 0.0010943) / 0.0011705, 0), 1) ^ 0.75"
+save glow
+pm "0.5 + $nSII$ - $nHa$"
+save d_raw
+load d_raw
+gauss 4
+save d_s
+pm "min(max(($d_s$ - 0.57) / 0.09, 0), 1) * min(max((max($nHa$, $nSII$) - 0.22) / 0.1, 0), 1)"
+save wS
+pm "max(0.6 * $nHa$ + 0.4 * $nSII$ - 0.3 * max($nOIII$ - $nHa$, 0), 0) * (1 - 0.6 * $wS$)"
+save wR0
+pm "min(0.78 * $nOIII$ - 0.3 * max($nOIII$ - max($nHa$, 0.5), 0) + 0.16 * $nHa$ + 0.25 * max($nHa$ - $nSII$, 0) + 0.171875 * $wS$ * $nSII$, 1)"
+save wG0
+pm "min(0.95 * $nOIII$ ^ 1.3 + 0.08 * $nHa$ + 0.02 * $nSII$, 1)"
+save wB0
+pm "min(max((max($nHa$, max($nSII$, $nOIII$)) - 0.18) / 0.2, 0), 1)"
+save wW
+pm "($nHa$ + $nSII$ + $nOIII$) / 3"
+save wN
+pm "($wR0$ + $wG0$ + $wB0$) / 3"
+save wL
+pm "min(max($wN$ + $wW$ * ($wL$ + 1.3 * ($wR0$ - $wL$) - $wN$), 0), 1)"
+save wR1
+pm "min(max($wN$ + $wW$ * ($wL$ + 1.3 * ($wG0$ - $wL$) - $wN$), 0), 1)"
+save wG1
+pm "min(max($wN$ + $wW$ * ($wL$ + 1.3 * ($wB0$ - $wL$) - $wN$), 0), 1)"
+save wB1
+pm "$wR1$ + 0.2 * $glow$ * (1 - $wR1$)"
+save wR
+pm "max($wG1$ - 0.03 * $glow$, 0)"
+save wG
+pm "max($wB1$ - 0.004 * $glow$, 0)"
+save wB
+rgbcomp wR wG wB -out=w_starless
+load /Users/USER/NGC7000-work/proc/stars.fit
+split stR stG stB
+pm "1 - (1 - $wR$) * (1 - 0.75 * $stR$)"
+save wfR
+pm "1 - (1 - $wG$) * (1 - 0.75 * $stG$)"
+save wfG
+pm "1 - (1 - $wB$) * (1 - 0.75 * $stB$)"
+save wfB
+rgbcomp wfR wfG wfB -out=w_final
+load w_final
+mirrorx
+save /Users/USER/NGC7000-work/results/NGC7000_final
+savetif /Users/USER/NGC7000-work/results/NGC7000_final
+savejpg /Users/USER/NGC7000-work/results/NGC7000_final 95
+savepng /Users/USER/NGC7000-work/results/NGC7000_final
+load w_starless
+mirrorx
+save /Users/USER/NGC7000-work/results/NGC7000_starless
+savetif /Users/USER/NGC7000-work/results/NGC7000_starless
+savejpg /Users/USER/NGC7000-work/results/NGC7000_starless 95
+savepng /Users/USER/NGC7000-work/results/NGC7000_starless
+close

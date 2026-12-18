@@ -1,0 +1,27 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC6960-work/reg_all_seq
+unselect all_ 33 33
+unselect all_ 42 42
+unselect all_ 43 43
+unselect all_ 44 44
+unselect all_ 45 45
+unselect all_ 49 49
+unselect all_ 50 50
+unselect all_ 51 51
+unselect all_ 52 52
+unselect all_ 53 53
+unselect all_ 82 82
+unselect all_ 86 86
+unselect all_ 88 88
+unselect all_ 90 90
+unselect all_ 91 91
+unselect all_ 92 92
+unselect all_ 93 93
+unselect all_ 94 94
+unselect all_ 96 96
+unselect all_ 97 97
+seqapplyreg all_ -framing=min -filter-included
+stack r_all_ rej w 3 3 -norm=addscale -weight=noise -filter-included -32b -out=/Users/USER/NGC6960-work/stack_all
+close

@@ -1,0 +1,8 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7023-work/reg_oct_seq
+register oct -2pass
+cd /Users/USER/NGC7023-work/reg_aug_seq
+register aug -2pass
+close

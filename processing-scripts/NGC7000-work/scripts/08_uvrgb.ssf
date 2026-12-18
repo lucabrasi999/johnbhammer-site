@@ -1,0 +1,6 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/proc
+rgbcomp /Users/USER/NGC7000-work/gx/uvR_gx.fits /Users/USER/NGC7000-work/gx/uvG_gx.fits /Users/USER/NGC7000-work/gx/uvB_gx.fits -out=uv_gx
+close

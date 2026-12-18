@@ -1,0 +1,8 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work/Proc_v3/in
+load Ha_lin
+starnet -stretch
+load SII_lin
+starnet -stretch
+load OIII_lin
+starnet -stretch

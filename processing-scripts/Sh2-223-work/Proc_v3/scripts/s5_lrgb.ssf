@@ -1,0 +1,27 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work/Proc_v3/out
+load Ha_sl_g15_lin
+crop 12 24 2833 2799
+save Ha_c_lin
+gauss 6
+save Ha_c_g6_lin
+pm "min(pow(max(($Ha_c_g6_lin$ - 0.001756) / 0.000083, 0), 0.8), 1)"
+save Ha_chroma_st
+load SII_sl_g15_lin
+crop 12 24 2833 2799
+save SII_c_lin
+gauss 6
+save SII_c_g6_lin
+pm "min(pow(max(($SII_c_g6_lin$ - 0.001688) / 0.000101, 0), 0.8), 1)"
+save SII_chroma_st
+load OIII_sl_g15_lin
+crop 12 24 2833 2799
+save OIII_c_lin
+gauss 6
+save OIII_c_g6_lin
+pm "min(pow(max(($OIII_c_g6_lin$ - 0.001975) / 0.000061, 0), 0.8), 1)"
+save OIII_chroma_st
+pm "min(pow((0.50 * max(($Ha_c_lin$ - 0.001751) / 0.000085, 0) + 0.15 * max(($SII_c_lin$ - 0.001666) / 0.000139, 0) + 0.35 * max(($OIII_c_lin$ - 0.001972) / 0.000060, 0)), 0.6), 1)"
+save L_sho_st
+rgbcomp SII_chroma_st Ha_chroma_st OIII_chroma_st -out=SHO_chroma_v2
+rgbcomp -lum=L_sho_st SHO_chroma_v2 -out=SHO_starless_lrgb_v2

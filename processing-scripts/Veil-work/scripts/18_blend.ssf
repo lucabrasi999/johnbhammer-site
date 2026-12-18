@@ -1,0 +1,28 @@
+# One picture from both palettes: 50/50 blend of the SHO and HOO starless images, stars added once
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/proc
+pm "0.5 * $sho_starless$ + 0.5 * $hoo_starless$"
+save blend_starless
+split blR blG blB
+load stars
+split stR stG stB
+pm "1 - (1 - $blR$) * (1 - 0.75 * $stR$)"
+save blfR
+pm "1 - (1 - $blG$) * (1 - 0.75 * $stG$)"
+save blfG
+pm "1 - (1 - $blB$) * (1 - 0.75 * $stB$)"
+save blfB
+rgbcomp blfR blfG blfB -out=blend_final
+load blend_final
+mirrorx
+save ../results/Veil_Combined_final
+savetif ../results/Veil_Combined_final
+savejpg ../results/Veil_Combined_final 95
+load blend_starless
+mirrorx
+save ../results/Veil_Combined_starless
+savetif ../results/Veil_Combined_starless
+savejpg ../results/Veil_Combined_starless 95
+close

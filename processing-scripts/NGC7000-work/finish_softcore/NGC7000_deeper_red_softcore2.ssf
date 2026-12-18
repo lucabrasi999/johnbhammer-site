@@ -1,0 +1,13 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/finish_softcore
+load NGC7000_deeper_red_softcore2_final
+save /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore2_final
+savetif /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore2_final
+savejpg /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore2_final 95
+savepng /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore2_final
+load NGC7000_deeper_red_softcore2_starless
+save /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore2_starless
+savetif /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore2_starless
+close

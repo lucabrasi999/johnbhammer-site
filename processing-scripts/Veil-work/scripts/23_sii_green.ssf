@@ -1,0 +1,115 @@
+# Redder version: all data. Ha (Aug) + SII (Oct) in red, OIII (both months) in green/blue,
+# faint Ha lifted as a red glow in the sky, UV/IR stars
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/proc
+load ../gx/Ha_dn.fits
+gauss 8
+save glow_lin
+pm "min(max(($glow_lin$ - 0.0036853) / 0.0002227, 0), 1) ^ 0.75"
+save glow
+# straight mapping: Ha red, SII green, OIII blue
+pm "max($nHa$ - 0.3 * max($nOIII$ - $nHa$, 0), 0)"
+save wR0
+pm "min($nSII$ + 0.2 * max($nOIII$ - $nSII$, 0), 1)"
+save wG0
+pm "min(0.95 * $nOIII$ ^ 1.3 + 0.05 * $nHa$, 1)"
+save wB0
+# colour weight: 0 on empty sky (kept neutral), 1 on the nebula
+pm "min(max((max($nHa$, max($nSII$, $nOIII$)) - 0.18) / 0.2, 0), 1)"
+save wW
+pm "($nHa$ + $nSII$ + $nOIII$) / 3"
+save wN
+pm "($wR0$ + $wG0$ + $wB0$) / 3"
+save wL
+# saturation 1.3 on the nebula, then the sky glow
+pm "min(max($wN$ + $wW$ * ($wL$ + 1.3 * ($wR0$ - $wL$) - $wN$), 0), 1)"
+save wR1
+pm "min(max($wN$ + $wW$ * ($wL$ + 1.3 * ($wG0$ - $wL$) - $wN$), 0), 1)"
+save wG1
+pm "min(max($wN$ + $wW$ * ($wL$ + 1.3 * ($wB0$ - $wL$) - $wN$), 0), 1)"
+save wB1
+pm "$wR1$ + 0.20 * $glow$ * (1 - $wR1$)"
+save wR
+pm "max($wG1$ - 0.03 * $glow$, 0)"
+save wG
+pm "max($wB1$ - 0.004 * $glow$, 0)"
+save wB
+rgbcomp wR wG wB -out=w_starless
+load stars
+split stR stG stB
+pm "1 - (1 - $wR$) * (1 - 0.75 * $stR$)"
+save wfR
+pm "1 - (1 - $wG$) * (1 - 0.75 * $stG$)"
+save wfG
+pm "1 - (1 - $wB$) * (1 - 0.75 * $stB$)"
+save wfB
+rgbcomp wfR wfG wfB -out=w_final
+load w_final
+mirrorx
+save ../results/Veil_SII_green_gold_final
+savetif ../results/Veil_SII_green_gold_final
+savejpg ../results/Veil_SII_green_gold_final 95
+savepng ../results/Veil_SII_green_gold_final
+load w_starless
+mirrorx
+save ../results/Veil_SII_green_gold_starless
+savetif ../results/Veil_SII_green_gold_starless
+savejpg ../results/Veil_SII_green_gold_starless 95
+# SII emphasis: approved colours, turning green where SII is strong compared with Ha
+pm "0.5 + $nSII$ - $nHa$"
+save d_raw
+load d_raw
+gauss 4
+save d_s
+pm "min(max(($d_s$ - 0.492) / 0.035, 0), 1) * min(max((max($nHa$, $nSII$) - 0.22) / 0.1, 0), 1)"
+save wS
+pm "max($nHa$ - 0.3 * max($nOIII$ - $nHa$, 0), 0) * (1 - 0.6 * $wS$)"
+save wR0
+pm "min(0.78 * $nOIII$ - 0.3 * max($nOIII$ - max($nHa$, 0.5), 0) + 0.14 * $nHa$ + 0.55 * $wS$ * $nSII$, 1)"
+save wG0
+pm "min(0.95 * $nOIII$ ^ 1.3 + 0.08 * $nHa$, 1)"
+save wB0
+# colour weight: 0 on empty sky (kept neutral), 1 on the nebula
+pm "min(max((max($nHa$, max($nSII$, $nOIII$)) - 0.18) / 0.2, 0), 1)"
+save wW
+pm "($nHa$ + $nSII$ + $nOIII$) / 3"
+save wN
+pm "($wR0$ + $wG0$ + $wB0$) / 3"
+save wL
+# saturation 1.3 on the nebula, then the sky glow
+pm "min(max($wN$ + $wW$ * ($wL$ + 1.3 * ($wR0$ - $wL$) - $wN$), 0), 1)"
+save wR1
+pm "min(max($wN$ + $wW$ * ($wL$ + 1.3 * ($wG0$ - $wL$) - $wN$), 0), 1)"
+save wG1
+pm "min(max($wN$ + $wW$ * ($wL$ + 1.3 * ($wB0$ - $wL$) - $wN$), 0), 1)"
+save wB1
+pm "$wR1$ + 0.20 * $glow$ * (1 - $wR1$)"
+save wR
+pm "max($wG1$ - 0.03 * $glow$, 0)"
+save wG
+pm "max($wB1$ - 0.004 * $glow$, 0)"
+save wB
+rgbcomp wR wG wB -out=w_starless
+load stars
+split stR stG stB
+pm "1 - (1 - $wR$) * (1 - 0.75 * $stR$)"
+save wfR
+pm "1 - (1 - $wG$) * (1 - 0.75 * $stG$)"
+save wfG
+pm "1 - (1 - $wB$) * (1 - 0.75 * $stB$)"
+save wfB
+rgbcomp wfR wfG wfB -out=w_final
+load w_final
+mirrorx
+save ../results/Veil_SII_green_accents_final
+savetif ../results/Veil_SII_green_accents_final
+savejpg ../results/Veil_SII_green_accents_final 95
+savepng ../results/Veil_SII_green_accents_final
+load w_starless
+mirrorx
+save ../results/Veil_SII_green_accents_starless
+savetif ../results/Veil_SII_green_accents_starless
+savejpg ../results/Veil_SII_green_accents_starless 95
+close

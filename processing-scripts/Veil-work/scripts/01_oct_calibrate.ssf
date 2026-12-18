@@ -1,0 +1,28 @@
+# Veil Nebula - October 2025 (SII-OIII dual band): masters, calibration, band split
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/input/oct/biases
+convert bias -out=/Users/USER/Veil-work/oct/cal
+cd /Users/USER/Veil-work/input/oct/darks
+convert dark -out=/Users/USER/Veil-work/oct/cal
+cd /Users/USER/Veil-work/input/oct/flats
+convert flat -out=/Users/USER/Veil-work/oct/cal
+cd /Users/USER/Veil-work/oct/cal
+stack bias rej 3 3 -nonorm -out=master_bias
+stack dark rej 3 3 -nonorm -out=master_dark
+calibrate flat -bias=master_bias
+stack pp_flat rej 3 3 -norm=mul -out=master_flat
+
+cd /Users/USER/Veil-work/input/oct/n1
+convert o1 -out=/Users/USER/Veil-work/oct/n1
+cd /Users/USER/Veil-work/oct/n1
+calibrate o1 -dark=../cal/master_dark -flat=../cal/master_flat -cc=dark 3 3 -cfa -equalize_cfa
+seqextract_HaOIII pp_o1 -resample=ha
+
+cd /Users/USER/Veil-work/input/oct/n2
+convert o2 -out=/Users/USER/Veil-work/oct/n2
+cd /Users/USER/Veil-work/oct/n2
+calibrate o2 -dark=../cal/master_dark -flat=../cal/master_flat -cc=dark 3 3 -cfa -equalize_cfa
+seqextract_HaOIII pp_o2 -resample=ha
+close

@@ -1,0 +1,34 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC6960-work/bias
+convert bias -out=/Users/USER/NGC6960-work/masters/proc_bias
+cd /Users/USER/NGC6960-work/masters/proc_bias
+stack bias rej w 3 3 -nonorm -out=../bias_master
+cd /Users/USER/NGC6960-work/nights/N1/darks
+convert dark -out=/Users/USER/NGC6960-work/masters/proc_dark_N1
+cd /Users/USER/NGC6960-work/masters/proc_dark_N1
+stack dark rej w 3 3 -nonorm -out=../dark_N1
+cd /Users/USER/NGC6960-work/nights/N1/flats
+convert flat -out=/Users/USER/NGC6960-work/masters/proc_flat_N1
+cd /Users/USER/NGC6960-work/masters/proc_flat_N1
+calibrate flat -bias=/Users/USER/NGC6960-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_N1
+cd /Users/USER/NGC6960-work/nights/N2/darks
+convert dark -out=/Users/USER/NGC6960-work/masters/proc_dark_N2
+cd /Users/USER/NGC6960-work/masters/proc_dark_N2
+stack dark rej w 3 3 -nonorm -out=../dark_N2
+cd /Users/USER/NGC6960-work/nights/N2/flats
+convert flat -out=/Users/USER/NGC6960-work/masters/proc_flat_N2
+cd /Users/USER/NGC6960-work/masters/proc_flat_N2
+calibrate flat -bias=/Users/USER/NGC6960-work/masters/bias_master.fit
+stack pp_flat rej w 3 3 -norm=mul -out=../flat_N2
+cd /Users/USER/NGC6960-work/nights/N1/lights
+convert N1 -out=/Users/USER/NGC6960-work/proc/N1
+cd /Users/USER/NGC6960-work/proc/N1
+calibrate N1 -dark=/Users/USER/NGC6960-work/masters/dark_N1.fit -flat=/Users/USER/NGC6960-work/masters/flat_N1.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+cd /Users/USER/NGC6960-work/nights/N2/lights
+convert N2 -out=/Users/USER/NGC6960-work/proc/N2
+cd /Users/USER/NGC6960-work/proc/N2
+calibrate N2 -dark=/Users/USER/NGC6960-work/masters/dark_N2.fit -flat=/Users/USER/NGC6960-work/masters/flat_N2.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+close

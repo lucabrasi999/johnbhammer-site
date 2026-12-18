@@ -1,0 +1,9 @@
+# catalog (Gaia) color calibration of a copy of the linear UV/IR picture, for the star colors
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/spcc
+load uv_wcs
+spcc "-oscsensor=Sony IMX533" "-oscfilter=UV/IR Block" "-whiteref=Star, type G2(v)" -catalog=gaia
+save uv_spcc_g2v
+close

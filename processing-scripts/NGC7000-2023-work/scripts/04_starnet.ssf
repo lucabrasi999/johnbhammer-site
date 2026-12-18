@@ -1,0 +1,8 @@
+requires 1.4.0
+set32bits
+setext fit
+cd sn
+load bal
+starnet -stretch
+save starless_out
+close

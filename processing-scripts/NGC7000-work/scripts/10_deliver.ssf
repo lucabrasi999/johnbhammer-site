@@ -1,0 +1,29 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/deliver
+load /Users/USER/NGC7000-work/proc/Ha
+mirrorx
+save NGC7000_Ha_4.7h_linear
+load /Users/USER/NGC7000-work/proc/SII
+mirrorx
+save NGC7000_SII_5.4h_linear
+load /Users/USER/NGC7000-work/proc/OIII_all
+mirrorx
+save NGC7000_OIII_10.1h_linear
+load /Users/USER/NGC7000-work/proc/uv_gx
+mirrorx
+save NGC7000_UVIR_RGB_30min_linear
+load /Users/USER/NGC7000-work/gx/Ha_dn.fits
+mirrorx
+save NGC7000_Ha_starless_linear
+load /Users/USER/NGC7000-work/gx/SII_dn.fits
+mirrorx
+save NGC7000_SII_starless_linear
+load /Users/USER/NGC7000-work/gx/OIII_all_dn.fits
+mirrorx
+save NGC7000_OIII_starless_linear
+load /Users/USER/NGC7000-work/proc/stars
+mirrorx
+save NGC7000_stars_layer_stretched
+close

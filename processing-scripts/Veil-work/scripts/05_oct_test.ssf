@@ -1,0 +1,19 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/oct/seq
+unselect SII 45 45
+unselect SII 98 100
+unselect SII 107 108
+unselect SII 113 116
+unselect SII 118 119
+unselect OIIIs 45 45
+unselect OIIIs 98 100
+unselect OIIIs 107 108
+unselect OIIIs 113 116
+unselect OIIIs 118 119
+seqapplyreg SII -filter-incl
+seqapplyreg OIIIs -filter-incl
+stack r_SII rej w 3 3 -norm=addscale -weight=noise -32b -out=../test/SII_test
+stack r_OIIIs rej w 3 3 -norm=addscale -weight=noise -32b -out=../test/OIII_test
+close

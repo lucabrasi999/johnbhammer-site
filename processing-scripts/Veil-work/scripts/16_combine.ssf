@@ -1,0 +1,73 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/proc
+load ../gx/Ha_dn.fits
+save in_nHa
+pm "min(max(($in_nHa$ - 0.0037112) * 381.646 + 0.04, 0), 1)"
+mtf 0.012 0.14 1
+save nHa
+load ../gx/SII_dn.fits
+save in_nSII
+pm "min(max(($in_nSII$ - 0.0074188) * 399.708 + 0.04, 0), 1)"
+mtf 0.012 0.14 1
+save nSII
+load ../gx/OIII_all_dn.fits
+save in_nOIII
+pm "min(max(($in_nOIII$ - 0.0099098) * 174.408 + 0.04, 0), 1)"
+mtf 0.012 0.14 1
+save nOIII
+pm "0.85 * $nHa$ + 0.15 * $nOIII$"
+save shoG
+rgbcomp nSII shoG nOIII -out=sho_starless
+load sho_starless
+rmgreen 0
+satu 0.35 1
+save sho_starless
+pm "0.85 * $nOIII$ + 0.15 * $nHa$"
+save hooG
+rgbcomp nHa hooG nOIII -out=hoo_starless
+load hoo_starless
+satu 0.45 1
+save hoo_starless
+load stars
+split stR stG stB
+load sho_starless
+split shoR shoG shoB
+pm "1 - (1 - $shoR$) * (1 - 0.75 * $stR$)"
+save shofR
+pm "1 - (1 - $shoG$) * (1 - 0.75 * $stG$)"
+save shofG
+pm "1 - (1 - $shoB$) * (1 - 0.75 * $stB$)"
+save shofB
+rgbcomp shofR shofG shofB -out=sho_final
+load sho_final
+mirrorx
+save ../results/Veil_SHO_final
+savetif ../results/Veil_SHO_final
+savejpg ../results/Veil_SHO_final 95
+load sho_starless
+mirrorx
+save ../results/Veil_SHO_starless
+savetif ../results/Veil_SHO_starless
+savejpg ../results/Veil_SHO_starless 95
+load hoo_starless
+split hooR hooG hooB
+pm "1 - (1 - $hooR$) * (1 - 0.75 * $stR$)"
+save hoofR
+pm "1 - (1 - $hooG$) * (1 - 0.75 * $stG$)"
+save hoofG
+pm "1 - (1 - $hooB$) * (1 - 0.75 * $stB$)"
+save hoofB
+rgbcomp hoofR hoofG hoofB -out=hoo_final
+load hoo_final
+mirrorx
+save ../results/Veil_HOO_final
+savetif ../results/Veil_HOO_final
+savejpg ../results/Veil_HOO_final 95
+load hoo_starless
+mirrorx
+save ../results/Veil_HOO_starless
+savetif ../results/Veil_HOO_starless
+savejpg ../results/Veil_HOO_starless 95
+close

@@ -1,0 +1,9 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7822-work/reg_all_seq
+seqapplyreg all_ -framing=min
+stack r_all_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/NGC7822-work/stack_A
+unselect r_all_ 147 225
+stack r_all_ rej w 3 3 -norm=addscale -weight=noise -filter-included -32b -out=/Users/USER/NGC7822-work/stack_B
+close

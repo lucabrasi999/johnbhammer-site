@@ -1,0 +1,22 @@
+# UV/IR star layer: star-based white balance, gentle asinh stretch, StarNet
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/proc
+load ../gx/uv_gx.fits
+split uv2R uv2G uv2B
+pm "($uv2R$ - 0.017775) * 1.1375 + 0.001"
+save uvwR
+pm "($uv2G$ - 0.017761) + 0.001"
+save uvwG
+pm "($uv2B$ - 0.017678) * 1.3535 + 0.001"
+save uvwB
+rgbcomp uvwR uvwG uvwB -out=uv_wb
+load uv_wb
+asinh -human 150 0.001
+save uv_str
+starnet -nostarmask
+save uv_str_starless
+pm "max($uv_str$ - $uv_str_starless$, 0)"
+save stars
+close

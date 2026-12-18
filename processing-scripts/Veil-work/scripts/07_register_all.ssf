@@ -1,0 +1,9 @@
+# One common star alignment for every narrowband frame of both months
+# order: Ha(Aug n1,n2) 1-250, SII(Oct n1,n2) 251-452, OIII(Aug) 453-702, OIII(Oct) 703-904
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/all
+merge ../aug/n1/Ha_pp_a1 ../aug/n2/Ha_pp_a2 ../oct/n1/Ha_pp_o1 ../oct/n2/Ha_pp_o2 ../aug/n1/OIII_pp_a1 ../aug/n2/OIII_pp_a2 ../oct/n1/OIII_pp_o1 ../oct/n2/OIII_pp_o2 ALL
+register ALL -2pass
+close

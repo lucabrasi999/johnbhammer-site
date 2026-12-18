@@ -1,0 +1,26 @@
+############################################################
+# Sh2-223 Ha-OIII: stage 2b
+# Align the Ha and OIII stacks to each other (common area),
+# remove stars with StarNet, denoise the starless images with GraXpert.
+# Needs align/Ha_bge.fit and align/OIII_bge.fit (background-extracted stacks).
+############################################################
+requires 1.4.0
+cd /Users/USER/Sh2-223-work/align
+setext fit
+link ch
+register ch_
+seqapplyreg ch_ -framing=min
+
+load r_ch_00001
+starnet -stretch
+load starless_r_ch_00001
+pyscript GraXpert-AI.py -denoise -strength=0.6 -nogpu
+save ../Ha_starless_dn
+
+load r_ch_00002
+starnet -stretch
+load starless_r_ch_00002
+pyscript GraXpert-AI.py -denoise -strength=0.6 -nogpu
+save ../OIII_starless_dn
+cd ..
+close

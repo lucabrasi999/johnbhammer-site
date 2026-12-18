@@ -1,0 +1,10 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/crop_aug
+load NGC7000_blend5_aug_crop
+save /Users/USER/NGC7000-work/results/NGC7000_blend5_aug_crop_final
+savetif /Users/USER/NGC7000-work/results/NGC7000_blend5_aug_crop_final
+savepng /Users/USER/NGC7000-work/results/NGC7000_blend5_aug_crop_final
+savejpg /Users/USER/NGC7000-work/results/NGC7000_blend5_aug_crop_final 95
+close

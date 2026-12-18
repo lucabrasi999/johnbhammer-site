@@ -1,0 +1,36 @@
+# NGC 7000 (22-24 July 2025): masters, calibration, band split
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/input/ha/biases
+convert bias -out=/Users/USER/NGC7000-work/cal
+cd /Users/USER/NGC7000-work/input/ha/darks
+convert dark180 -out=/Users/USER/NGC7000-work/cal
+cd /Users/USER/NGC7000-work/input/sii/darks
+convert dark190 -out=/Users/USER/NGC7000-work/cal
+cd /Users/USER/NGC7000-work/input/ha/flats
+convert flat -out=/Users/USER/NGC7000-work/cal
+cd /Users/USER/NGC7000-work/cal
+stack bias rej 3 3 -nonorm -out=master_bias
+stack dark180 rej 3 3 -nonorm -out=master_dark180
+stack dark190 rej 3 3 -nonorm -out=master_dark190
+calibrate flat -bias=master_bias
+stack pp_flat rej 3 3 -norm=mul -out=master_flat
+cd /Users/USER/NGC7000-work/input/ha/lights
+convert ha -out=/Users/USER/NGC7000-work/cal/ha
+cd /Users/USER/NGC7000-work/cal/ha
+calibrate ha -dark=../master_dark180 -flat=../master_flat -cc=dark 3 3 -cfa -equalize_cfa
+seqextract_HaOIII pp_ha -resample=ha
+cd /Users/USER/NGC7000-work/input/sii/lights
+convert sii -out=/Users/USER/NGC7000-work/cal/sii
+cd /Users/USER/NGC7000-work/cal/sii
+calibrate sii -dark=../master_dark190 -flat=../master_flat -cc=dark 3 3 -cfa -equalize_cfa
+seqextract_HaOIII pp_sii -resample=ha
+cd /Users/USER/NGC7000-work/input/uv/lights
+convert uv -out=/Users/USER/NGC7000-work/cal/uv
+cd /Users/USER/NGC7000-work/cal/uv
+calibrate uv -dark=../master_dark180 -flat=../master_flat -cc=dark 3 3 -cfa -equalize_cfa -debayer
+register pp_uv -2pass
+seqapplyreg pp_uv
+stack r_pp_uv rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/NGC7000-work/results/UVIR_RGB_linear
+close

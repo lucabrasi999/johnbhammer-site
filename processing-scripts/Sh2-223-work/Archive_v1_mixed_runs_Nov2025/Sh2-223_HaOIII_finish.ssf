@@ -1,0 +1,48 @@
+############################################################
+# Sh2-223 Ha-OIII: stage 2 (run after Sh2-223_HaOIII_stack.ssf)
+# GraXpert AI background extraction -> StarNet star removal ->
+# GraXpert AI denoise (starless) -> HOO palette -> stretch -> recompose
+# Inputs : Ha_stacked.fit, OIII_stacked.fit (linear)
+# Outputs: HOO_starless.fit, HOO_stars.fit, HOO_final.fit (+ .tif/.jpg)
+############################################################
+requires 1.4.0
+cd /Users/USER/Sh2-223-work
+setext fit
+
+# ---------------- Ha ----------------
+load Ha_stacked
+pyscript GraXpert-AI.py -bge -smoothing=0.5 -correction=subtraction -nogpu
+save Ha_bge
+starnet -stretch
+load starless_Ha_bge
+pyscript GraXpert-AI.py -denoise -strength=0.6 -nogpu
+save Ha_starless_dn
+
+# ---------------- OIII ----------------
+load OIII_stacked
+pyscript GraXpert-AI.py -bge -smoothing=0.5 -correction=subtraction -nogpu
+save OIII_bge
+starnet -stretch
+load starless_OIII_bge
+pyscript GraXpert-AI.py -denoise -strength=0.6 -nogpu
+save OIII_starless_dn
+
+# ---------------- HOO palette: Ha -> R, OIII -> G and B ----------------
+rgbcomp Ha_starless_dn OIII_starless_dn OIII_starless_dn -out=HOO_starless_linear
+rgbcomp starmask_Ha_bge starmask_OIII_bge starmask_OIII_bge -out=HOO_stars_linear
+
+# ---------------- Stretch (first-pass autostretch; refine by eye later) ----------------
+load HOO_starless_linear
+autostretch
+save HOO_starless
+load HOO_stars_linear
+autostretch -linked
+save HOO_stars
+
+# ---------------- Recompose (screen blend) ----------------
+load HOO_starless
+pm "1 - (1 - $HOO_starless$) * (1 - $HOO_stars$)"
+save HOO_final
+savetif HOO_final
+savejpg HOO_final 95
+close

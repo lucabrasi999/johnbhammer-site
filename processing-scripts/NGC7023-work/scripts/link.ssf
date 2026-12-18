@@ -1,0 +1,8 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7023-work/reg_oct
+link oct -out=/Users/USER/NGC7023-work/reg_oct_seq
+cd /Users/USER/NGC7023-work/reg_aug
+link aug -out=/Users/USER/NGC7023-work/reg_aug_seq
+close

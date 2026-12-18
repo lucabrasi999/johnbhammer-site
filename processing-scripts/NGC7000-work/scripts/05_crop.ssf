@@ -1,0 +1,29 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/proc
+load /Users/USER/NGC7000-work/results/Ha_stack
+crop 84 64 2916 2916
+save Ha
+load /Users/USER/NGC7000-work/results/SII_stack
+crop 84 64 2916 2916
+save SII
+load /Users/USER/NGC7000-work/results/OIII_all_stack
+crop 84 64 2916 2916
+save OIII_all
+load /Users/USER/NGC7000-work/results/OIII_HaF_stack
+crop 84 64 2916 2916
+save OIII_HaF
+load /Users/USER/NGC7000-work/results/OIII_SIIF_stack
+crop 84 64 2916 2916
+save OIII_SIIF
+load /Users/USER/NGC7000-work/align/uvR_al
+crop 84 64 2916 2916
+save uvR
+load /Users/USER/NGC7000-work/align/uvG_al
+crop 84 64 2916 2916
+save uvG
+load /Users/USER/NGC7000-work/align/uvB_al
+crop 84 64 2916 2916
+save uvB
+close

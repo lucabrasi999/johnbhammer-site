@@ -1,0 +1,61 @@
+# Combined picture with 20% less stretch (midtones 0.17 instead of 0.14, star asinh 120 instead of 150)
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/proc
+load in_nHa
+pm "min(max(($in_nHa$ - 0.0037112) * 381.646 + 0.04, 0), 1)"
+mtf 0.012 0.17 1
+save s_nHa
+load in_nSII
+pm "min(max(($in_nSII$ - 0.0074188) * 399.708 + 0.04, 0), 1)"
+mtf 0.012 0.17 1
+save s_nSII
+load in_nOIII
+pm "min(max(($in_nOIII$ - 0.0099098) * 174.408 + 0.04, 0), 1)"
+mtf 0.012 0.17 1
+save s_nOIII
+pm "0.85 * $s_nHa$ + 0.15 * $s_nOIII$"
+save s_shoG
+rgbcomp s_nSII s_shoG s_nOIII -out=s_sho
+load s_sho
+rmgreen 0
+satu 0.35 1
+save s_sho
+pm "0.85 * $s_nOIII$ + 0.15 * $s_nHa$"
+save s_hooG
+rgbcomp s_nHa s_hooG s_nOIII -out=s_hoo
+load s_hoo
+satu 0.45 1
+save s_hoo
+pm "0.5 * $s_sho$ + 0.5 * $s_hoo$"
+save s_blend
+load uv_wb
+asinh -human 120 0.001
+save s_uvstr
+starnet -nostarmask
+save s_uvsl
+pm "max($s_uvstr$ - $s_uvsl$, 0)"
+save s_stars
+load s_blend
+split s_blR s_blG s_blB
+load s_stars
+split s_stR s_stG s_stB
+pm "1 - (1 - $s_blR$) * (1 - 0.75 * $s_stR$)"
+save s_fR
+pm "1 - (1 - $s_blG$) * (1 - 0.75 * $s_stG$)"
+save s_fG
+pm "1 - (1 - $s_blB$) * (1 - 0.75 * $s_stB$)"
+save s_fB
+rgbcomp s_fR s_fG s_fB -out=s_final
+load s_final
+mirrorx
+save ../results/Veil_Combined_softer_final
+savetif ../results/Veil_Combined_softer_final
+savejpg ../results/Veil_Combined_softer_final 95
+load s_blend
+mirrorx
+save ../results/Veil_Combined_softer_starless
+savetif ../results/Veil_Combined_softer_starless
+savejpg ../results/Veil_Combined_softer_starless 95
+close

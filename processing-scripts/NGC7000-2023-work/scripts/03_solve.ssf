@@ -1,0 +1,7 @@
+requires 1.4.0
+set32bits
+setext fit
+load results/stack_linear
+platesolve 20:58:00,+44:20:00 -focal=360 -pixelsize=3.72 -force
+save results/stack_solved
+close

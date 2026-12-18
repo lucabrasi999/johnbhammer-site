@@ -1,0 +1,54 @@
+############################################################
+# Sh2-223 Ha-OIII: calibrate, extract, register, stack
+# Based on Siril's OSC_Extract_HaOIII script.
+# ASI533MC Pro, dual-band filter, 180 s lights, gain 100.
+# Stops at the two LINEAR stacks (Ha_stacked, OIII_stacked).
+# Folders expected next to this script: biases darks flats lights
+############################################################
+requires 1.4.0
+cd /Users/USER/Sh2-223-work
+setext fit
+
+# --- Master bias ---
+cd biases
+convert bias -out=../process
+cd ../process
+stack bias rej 3 3 -nonorm
+cd ..
+
+# --- Master flat (calibrated with the master bias; used as-is) ---
+cd flats
+convert flat -out=../process
+cd ../process
+calibrate flat -bias=bias_stacked
+stack pp_flat rej 3 3 -norm=mul
+cd ..
+
+# --- Master dark (180 s, gain 100) ---
+cd darks
+convert dark -out=../process
+cd ../process
+stack dark rej 3 3 -nonorm
+cd ..
+
+# --- Lights: convert and calibrate (keep CFA data, no debayer) ---
+cd lights
+convert light -out=../process
+cd ../process
+calibrate light -dark=dark_stacked -flat=pp_flat_stacked -cfa -equalize_cfa
+
+# --- Extract Ha (red pixels) and OIII (green+blue); upsample Ha to match OIII ---
+seqextract_HaOIII pp_light -resample=ha
+
+# --- Ha: register, drop outliers, stack ---
+register Ha_pp_light -2pass
+seqapplyreg Ha_pp_light -filter-round=2k -filter-wfwhm=3k
+stack r_Ha_pp_light rej w 3 3 -norm=addscale -output_norm -weight=wfwhm -32b -out=../Ha_stacked
+
+# --- OIII: register, drop outliers, stack ---
+register OIII_pp_light -2pass
+seqapplyreg OIII_pp_light -filter-round=2k -filter-wfwhm=3k
+stack r_OIII_pp_light rej w 3 3 -norm=addscale -output_norm -weight=wfwhm -32b -out=../OIII_stacked
+
+cd ..
+close

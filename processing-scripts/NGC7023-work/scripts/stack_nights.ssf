@@ -1,0 +1,12 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7023-work/reg_A18
+link A18 -out=/Users/USER/NGC7023-work/reg_A18_seq
+cd /Users/USER/NGC7023-work/reg_A18_seq
+stack A18_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/NGC7023-work/stack_A18
+cd /Users/USER/NGC7023-work/reg_A19
+link A19 -out=/Users/USER/NGC7023-work/reg_A19_seq
+cd /Users/USER/NGC7023-work/reg_A19_seq
+stack A19_ rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/NGC7023-work/stack_A19
+close

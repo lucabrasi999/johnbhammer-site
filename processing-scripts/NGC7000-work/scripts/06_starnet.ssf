@@ -1,0 +1,20 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/proc
+load /Users/USER/NGC7000-work/gx/Ha_gx.fits
+save Ha_bg
+load Ha_bg
+starnet -stretch -nostarmask
+save Ha_starless
+load /Users/USER/NGC7000-work/gx/SII_gx.fits
+save SII_bg
+load SII_bg
+starnet -stretch -nostarmask
+save SII_starless
+load /Users/USER/NGC7000-work/gx/OIII_all_gx.fits
+save OIII_all_bg
+load OIII_all_bg
+starnet -stretch -nostarmask
+save OIII_all_starless
+close

@@ -1,0 +1,5 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work/Proc_v3/out
+load Sh2-223_SHO_final_v3_stored-orientation
+platesolve 80.5,41.6 -focal=129 -pixelsize=3.76 -noflip -catalog=gaia -limitmag=11
+save Sh2-223_SHO_final_v3_stored-orientation_solved

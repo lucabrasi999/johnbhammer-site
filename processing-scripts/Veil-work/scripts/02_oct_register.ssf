@@ -1,0 +1,9 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/oct/seq
+merge ../n1/Ha_pp_o1 ../n2/Ha_pp_o2 SII
+merge ../n1/OIII_pp_o1 ../n2/OIII_pp_o2 OIIIs
+register SII -2pass
+register OIIIs -2pass
+close

@@ -1,0 +1,13 @@
+requires 1.4.0
+set32bits
+setext fit
+cd process
+unselect pp_light_ 6 6
+unselect pp_light_ 46 46
+unselect pp_light_ 57 57
+unselect pp_light_ 59 59
+unselect pp_light_ 78 78
+unselect pp_light_ 98 98
+seqapplyreg pp_light_ -framing=min -filter-included
+stack r_pp_light_ rej w 3 3 -norm=addscale -weight=noise -filter-included -32b -out=../results/stack_linear
+close

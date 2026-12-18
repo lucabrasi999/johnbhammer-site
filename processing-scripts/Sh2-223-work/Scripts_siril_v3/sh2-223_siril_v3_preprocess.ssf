@@ -1,0 +1,170 @@
+############################################################################
+# Sh2-223 / "NGC 1857" field  -  Siril preprocessing, v3
+# ZWO ASI533MC Pro (RGGB) + 135 mm f/2, night of 2025-12-21/22
+#
+# WHAT IT DOES
+#   1. Builds master bias, darks and flat from your raw calibration frames.
+#   2. Ha-OIII run : calibrate (CFA kept) -> split Ha / OIII -> register ->
+#                    stack each band separately.
+#   3. SII-OIII run: same, red pixels = SII.
+#   4. UV/IR run   : calibrate -> debayer -> register -> stack (RGB).
+#   5. Aligns the four narrowband stacks onto one grid (OIII of the Ha-OIII
+#      run is the reference), writes them with identifiable names, and makes
+#      a noise-weighted OIII blend of both runs.
+#   Everything stays LINEAR. No background extraction, colour calibration,
+#   star removal or stretch: those are left to you (GraXpert / SPCC / your
+#   own combine).
+#
+# HOW TO RUN (Siril 1.4.x on the Mac)
+#   /Applications/Siril.app/Contents/MacOS/siril-cli -s \
+#     /Users/USER/Sh2-223-work/Scripts_siril_v3/sh2-223_siril_v3_preprocess.ssf
+#   or in the Siril GUI: Scripts menu (add Scripts_siril_v3 to the script
+#   folders in Preferences > Scripts), or type @file in the command line.
+#
+# INPUTS (read only, never modified)
+#   Ha-OIII/lights        81 frames (the 28 cloudy ones are already in rejected/)
+#   SII-OIII/lights       27 frames
+#   UVIR/lights           71 frames
+#   Ha-OIII/calibration/{biases,darks,flats}   20 / 11 x 180 s / 25 x 16.7 ms
+#   UVIR/darks            10 x 30 s, gain 99, Dec 2024
+#   (the calibration folders of all three runs hold identical copies, so the
+#    Ha-OIII ones are used for everything)
+#
+# OUTPUTS
+#   Siril_v3/masters/          master_bias_g100, master_dark_180s_g100,
+#                              master_dark_30s_g99_Dec2024, master_flat_g50
+#   Stacks_siril_v3/           final linear stacks, 3008 x 3008, 32-bit, 0-1
+#   Siril_v3/work_*            intermediate sequences: large (about 30 GB in
+#                              total), delete once you're happy with the stacks
+#
+# CHOICES WORTH KNOWING
+#   - Frames dropped like in v2: Ha-OIII #1 and #2 (clouds), SII-OIII #14.
+#     Done with "unselect" right after conversion; calibrate then skips them.
+#   - Flats are gain 50 but the biases are gain 100 (no gain-50 bias exists).
+#     The gain-100 master bias is subtracted from the flats, as v2 did.
+#   - -equalize_cfa equalises the flat's colour channels, so the flat corrects
+#     vignetting and dust only (same idea as v2's per-channel normalised flat).
+#   - Ha (and SII) come from the red pixels only, 1504 x 1504 real samples.
+#     -resample=ha upsamples them x2 so every stack is 3008 x 3008 like v2.
+#   - Stacks: winsorized rejection 3/3, additive+scale normalisation,
+#     weighted by background noise (closest to v2's transparency/noise
+#     weights, and it down-weights the hazy frames late in the Ha-OIII run).
+#   - The UV/IR stack is not aligned to the narrowband grid (it is RGB and
+#     Siril can't put mono and RGB images in one sequence). Align it later,
+#     e.g. with the RGB composition tool, or plate-solve both.
+############################################################################
+
+requires 1.4.0
+set32bits
+setext fit
+
+#---------------------------------------------------------------------------
+# 1. MASTER CALIBRATION FRAMES
+#---------------------------------------------------------------------------
+cd /Users/USER/Sh2-223-work/Ha-OIII/calibration/biases
+convert bias -out=/Users/USER/Sh2-223-work/Siril_v3/work_calib
+cd /Users/USER/Sh2-223-work/Ha-OIII/calibration/darks
+convert dark -out=/Users/USER/Sh2-223-work/Siril_v3/work_calib
+cd /Users/USER/Sh2-223-work/Ha-OIII/calibration/flats
+convert flat -out=/Users/USER/Sh2-223-work/Siril_v3/work_calib
+cd /Users/USER/Sh2-223-work/UVIR/darks
+convert darkuvir -out=/Users/USER/Sh2-223-work/Siril_v3/work_calib
+
+cd /Users/USER/Sh2-223-work/Siril_v3/work_calib
+# biases and darks: plain rejection stack, no normalisation
+stack bias rej 3 3 -nonorm -out=../masters/master_bias_g100
+stack dark rej 3 3 -nonorm -out=../masters/master_dark_180s_g100
+stack darkuvir rej 3 3 -nonorm -out=../masters/master_dark_30s_g99_Dec2024
+# flats: subtract the bias, then multiplicative-normalised stack
+calibrate flat -bias=../masters/master_bias_g100
+stack pp_flat rej 3 3 -norm=mul -out=../masters/master_flat_g50
+
+#---------------------------------------------------------------------------
+# 2. Ha-OIII RUN  (red pixels = Ha, green+blue = OIII)
+#---------------------------------------------------------------------------
+cd /Users/USER/Sh2-223-work/Ha-OIII/lights
+convert light -out=/Users/USER/Sh2-223-work/Siril_v3/work_HaOIII
+cd /Users/USER/Sh2-223-work/Siril_v3/work_HaOIII
+# drop frames 1 and 2 (23:03 and 23:06, clouds; v2 could not align them)
+unselect light 1 2
+# calibrate but keep the Bayer pattern (no -debayer): the Ha/OIII split needs it
+calibrate light -dark=../masters/master_dark_180s_g100 -flat=../masters/master_flat_g50 -cc=dark 3 3 -cfa -equalize_cfa
+seqextract_HaOIII pp_light -resample=ha
+
+register Ha_pp_light -2pass
+seqapplyreg Ha_pp_light
+stack r_Ha_pp_light rej w 3 3 -norm=addscale -weight=noise -out=stack_Ha
+
+register OIII_pp_light -2pass
+seqapplyreg OIII_pp_light
+stack r_OIII_pp_light rej w 3 3 -norm=addscale -weight=noise -out=stack_OIII
+
+#---------------------------------------------------------------------------
+# 3. SII-OIII RUN  (red pixels = SII, green+blue = OIII)
+#    Siril names the red-pixel output "Ha_": here it is SII.
+#---------------------------------------------------------------------------
+cd /Users/USER/Sh2-223-work/SII-OIII/lights
+convert light -out=/Users/USER/Sh2-223-work/Siril_v3/work_SIIOIII
+cd /Users/USER/Sh2-223-work/Siril_v3/work_SIIOIII
+# drop frame 14 (21:54, clouds; v2 could not align it)
+unselect light 14 14
+calibrate light -dark=../masters/master_dark_180s_g100 -flat=../masters/master_flat_g50 -cc=dark 3 3 -cfa -equalize_cfa
+seqextract_HaOIII pp_light -resample=ha
+
+register Ha_pp_light -2pass
+seqapplyreg Ha_pp_light
+stack r_Ha_pp_light rej w 3 3 -norm=addscale -weight=noise -out=stack_SII
+
+register OIII_pp_light -2pass
+seqapplyreg OIII_pp_light
+stack r_OIII_pp_light rej w 3 3 -norm=addscale -weight=noise -out=stack_OIII
+
+#---------------------------------------------------------------------------
+# 4. UV/IR BROADBAND RUN  (normal colour)
+#---------------------------------------------------------------------------
+cd /Users/USER/Sh2-223-work/UVIR/lights
+convert light -out=/Users/USER/Sh2-223-work/Siril_v3/work_UVIR
+cd /Users/USER/Sh2-223-work/Siril_v3/work_UVIR
+calibrate light -dark=../masters/master_dark_30s_g99_Dec2024 -flat=../masters/master_flat_g50 -cc=dark 3 3 -cfa -equalize_cfa -debayer
+register pp_light -2pass
+seqapplyreg pp_light
+stack r_pp_light rej w 3 3 -norm=addscale -weight=noise -out=../../Stacks_siril_v3/UVIR_RGB_linear_$STACKCNT:%d$x30s
+
+#---------------------------------------------------------------------------
+# 5. ALIGN THE NARROWBAND STACKS ON ONE GRID AND NAME THEM
+#    reference = image 1 = OIII of the Ha-OIII run (deepest, most stars)
+#---------------------------------------------------------------------------
+cd /Users/USER/Sh2-223-work/Siril_v3
+load work_HaOIII/stack_OIII
+save stk_00001
+load work_HaOIII/stack_Ha
+save stk_00002
+load work_SIIOIII/stack_SII
+save stk_00003
+load work_SIIOIII/stack_OIII
+save stk_00004
+setref stk 1
+register stk
+
+load r_stk_00001
+save ../Stacks_siril_v3/OIII_from_HaOIII-filter_$STACKCNT:%d$x180s
+load r_stk_00002
+save ../Stacks_siril_v3/Ha_from_HaOIII-filter_$STACKCNT:%d$x180s
+load r_stk_00003
+save ../Stacks_siril_v3/SII_from_SIIOIII-filter_$STACKCNT:%d$x180s
+load r_stk_00004
+save ../Stacks_siril_v3/OIII_from_SIIOIII-filter_$STACKCNT:%d$x180s
+
+#---------------------------------------------------------------------------
+# 6. OIII FROM BOTH RUNS, NOISE-WEIGHTED
+#    Match the SII-OIII run's OIII to the Ha-OIII run's (offset and scale fit
+#    on pixels below 0.5, so bright star cores don't steer it), then take the
+#    inverse-variance weighted mean. Exposure counts are summed in the header.
+#---------------------------------------------------------------------------
+load r_stk_00004
+linear_match r_stk_00001 0 0.5
+save oiii_sii_matched
+pm "($r_stk_00001$/noise($r_stk_00001$)^2 + $oiii_sii_matched$/noise($oiii_sii_matched$)^2) / (1/noise($r_stk_00001$)^2 + 1/noise($oiii_sii_matched$)^2)"
+save ../Stacks_siril_v3/OIII_combined_both_filters_$STACKCNT:%d$x180s
+
+close

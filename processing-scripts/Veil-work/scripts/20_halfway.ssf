@@ -1,0 +1,11 @@
+requires 1.4.0
+setcompress 0
+cd results
+pm "0.5 * $Veil_Combined_final$ + 0.5 * $Veil_Combined_softer_final$"
+save Veil_Combined_halfway_final
+savetif Veil_Combined_halfway_final
+savejpg Veil_Combined_halfway_final 95
+pm "0.5 * $Veil_Combined_starless$ + 0.5 * $Veil_Combined_softer_starless$"
+save Veil_Combined_halfway_starless
+savetif Veil_Combined_halfway_starless
+savejpg Veil_Combined_halfway_starless 95

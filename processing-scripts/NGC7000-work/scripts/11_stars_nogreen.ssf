@@ -1,0 +1,8 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/proc
+load stars
+rmgreen 0 1
+save stars_nogreen
+close

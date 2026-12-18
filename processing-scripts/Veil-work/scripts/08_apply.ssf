@@ -1,0 +1,6 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/all
+seqapplyreg ALL
+close

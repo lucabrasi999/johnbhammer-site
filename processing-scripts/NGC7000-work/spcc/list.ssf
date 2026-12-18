@@ -1,0 +1,6 @@
+requires 1.4.0
+spcc_list oscsensor
+spcc_list oscfilter
+spcc_list osclpf
+spcc_list whiteref
+close

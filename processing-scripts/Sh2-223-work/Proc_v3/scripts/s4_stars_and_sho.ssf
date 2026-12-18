@@ -1,0 +1,9 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work/Proc_v3/out
+load ../in/UVIR_RGB_lin
+crop 16 16 2857 2847
+save UVIR_crop_lin
+starnet -stretch
+pm "$UVIR_crop_lin$ - $starless_UVIR_crop_lin$"
+save UVIR_stars_only_lin
+rgbcomp SII_sl_v2_st Ha_sl_v2_st OIII_sl_v2_st -out=SHO_starless_v1

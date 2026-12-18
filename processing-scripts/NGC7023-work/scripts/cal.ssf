@@ -1,0 +1,28 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7023-work/nights/O19/lights
+convert O19 -out=/Users/USER/NGC7023-work/proc/O19
+cd /Users/USER/NGC7023-work/proc/O19
+calibrate O19 -dark=/Users/USER/NGC7023-work/masters/dark_O19.fit -flat=/Users/USER/NGC7023-work/masters/flat_N7.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+cd /Users/USER/NGC7023-work/nights/O22/lights
+convert O22 -out=/Users/USER/NGC7023-work/proc/O22
+cd /Users/USER/NGC7023-work/proc/O22
+calibrate O22 -dark=/Users/USER/NGC7023-work/masters/dark_O22.fit -flat=/Users/USER/NGC7023-work/masters/flat_N7.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+cd /Users/USER/NGC7023-work/nights/O23/lights
+convert O23 -out=/Users/USER/NGC7023-work/proc/O23
+cd /Users/USER/NGC7023-work/proc/O23
+calibrate O23 -dark=/Users/USER/NGC7023-work/masters/dark_O23.fit -flat=/Users/USER/NGC7023-work/masters/flat_N7.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+cd /Users/USER/NGC7023-work/nights/O24/lights
+convert O24 -out=/Users/USER/NGC7023-work/proc/O24
+cd /Users/USER/NGC7023-work/proc/O24
+calibrate O24 -dark=/Users/USER/NGC7023-work/masters/dark_O24.fit -flat=/Users/USER/NGC7023-work/masters/flat_N7.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+cd /Users/USER/NGC7023-work/nights/A18/lights
+convert A18 -out=/Users/USER/NGC7023-work/proc/A18
+cd /Users/USER/NGC7023-work/proc/A18
+calibrate A18 -dark=/Users/USER/NGC7023-work/masters/dark_A18.fit -flat=/Users/USER/NGC7023-work/masters/flat_A18.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+cd /Users/USER/NGC7023-work/nights/A19/lights
+convert A19 -out=/Users/USER/NGC7023-work/proc/A19
+cd /Users/USER/NGC7023-work/proc/A19
+calibrate A19 -dark=/Users/USER/NGC7023-work/masters/dark_A19.fit -flat=/Users/USER/NGC7023-work/masters/flat_A19.fit -cc=dark -cfa -equalize_cfa -debayer -prefix=pp_
+close

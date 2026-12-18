@@ -1,0 +1,18 @@
+# NGC7000_deeper_red_softcore put into the framing of "August 16 Result" (2581x2581)
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/NGC7000-work/crop_aug
+load "/Users/USER/Library/CloudStorage/OneDrive-Personal/Astrophotography/NGC 7000 - 2025/August 16 Result.png"
+save al_00001
+load /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore_final
+save al_00002
+register al -2pass
+setref al 1
+seqapplyreg al -framing=current
+load r_al_00002
+save /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore_augframe_final
+savetif /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore_augframe_final
+savepng /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore_augframe_final
+savejpg /Users/USER/NGC7000-work/results/NGC7000_deeper_red_softcore_augframe_final 95
+close

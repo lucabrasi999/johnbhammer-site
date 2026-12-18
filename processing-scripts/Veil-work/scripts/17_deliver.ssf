@@ -1,0 +1,35 @@
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/proc
+load Ha
+mirrorx
+save ../deliver/Veil_Ha_11h_linear
+load SII
+mirrorx
+save ../deliver/Veil_SII_9h_linear
+load OIII_all
+mirrorx
+save ../deliver/Veil_OIII_21h_linear
+load OIII_Aug
+mirrorx
+save ../deliver/Veil_OIII_HaFilter_12h_linear
+load OIII_Oct
+mirrorx
+save ../deliver/Veil_OIII_SIIFilter_9h_linear
+load uv_rgb
+mirrorx
+save ../deliver/Veil_UVIR_RGB_30min_linear
+load stars
+mirrorx
+save ../deliver/Veil_stars_layer_stretched
+load ../gx/Ha_dn.fits
+mirrorx
+save ../deliver/Veil_Ha_starless_linear
+load ../gx/SII_dn.fits
+mirrorx
+save ../deliver/Veil_SII_starless_linear
+load ../gx/OIII_all_dn.fits
+mirrorx
+save ../deliver/Veil_OIII_starless_linear
+close

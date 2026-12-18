@@ -1,0 +1,17 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work/Proc_v3/out
+load Ha_starless_dn_lin
+gauss 1.5
+save Ha_sl_g15_lin
+pm "min(pow(max(($Ha_sl_g15_lin$ - 0.001739) / 0.000096, 0), 0.7), 1)"
+save Ha_sl_v2_st
+load SII_starless_dn_lin
+gauss 1.5
+save SII_sl_g15_lin
+pm "min(pow(max(($SII_sl_g15_lin$ - 0.001642) / 0.000163, 0), 0.7), 1)"
+save SII_sl_v2_st
+load OIII_starless_dn_lin
+gauss 1.5
+save OIII_sl_g15_lin
+pm "min(pow(max(($OIII_sl_g15_lin$ - 0.001965) / 0.000068, 0), 0.7), 1)"
+save OIII_sl_v2_st

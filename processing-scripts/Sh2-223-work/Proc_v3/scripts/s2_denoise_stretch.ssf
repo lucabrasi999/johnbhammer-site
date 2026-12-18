@@ -1,0 +1,23 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work/Proc_v3/in
+load starless_Ha_lin
+crop 16 16 2857 2847
+save ../out/Ha_starless_lin
+denoise
+save ../out/Ha_starless_dn_lin
+autostretch -2.8 0.15
+save ../out/Ha_starless_dn_st
+load starless_SII_lin
+crop 16 16 2857 2847
+save ../out/SII_starless_lin
+denoise
+save ../out/SII_starless_dn_lin
+autostretch -2.8 0.15
+save ../out/SII_starless_dn_st
+load starless_OIII_lin
+crop 16 16 2857 2847
+save ../out/OIII_starless_lin
+denoise
+save ../out/OIII_starless_dn_lin
+autostretch -2.8 0.15
+save ../out/OIII_starless_dn_st

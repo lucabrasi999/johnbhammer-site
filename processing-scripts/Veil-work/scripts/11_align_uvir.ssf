@@ -1,0 +1,25 @@
+# put the UV/IR colour stack on the narrowband grid (channel by channel)
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/align
+load ../results/OIII_all_stack
+save al_00001
+load ../results/UVIR_RGB_linear
+split uvR uvG uvB
+load uvR
+save al_00002
+load uvG
+save al_00003
+load uvB
+save al_00004
+register al -2pass
+setref al 1
+seqapplyreg al -framing=current
+load r_al_00002
+save uvR_al
+load r_al_00003
+save uvG_al
+load r_al_00004
+save uvB_al
+close

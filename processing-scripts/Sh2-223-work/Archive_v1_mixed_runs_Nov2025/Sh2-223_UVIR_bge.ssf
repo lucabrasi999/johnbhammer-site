@@ -1,0 +1,7 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work
+setext fit
+load UVIR_stacked
+subsky -rbf -samples=20 -tolerance=1.0 -smooth=0.5
+save UVIR_bge
+close

@@ -1,0 +1,12 @@
+# UV/IR broadband colour stack (22 Aug, 30 x 60 s)
+requires 1.4.0
+set32bits
+setext fit
+cd /Users/USER/Veil-work/input/uvir/lights
+convert uv -out=/Users/USER/Veil-work/uvir/work
+cd /Users/USER/Veil-work/uvir/work
+calibrate uv -dark=../cal/master_dark -flat=../../aug/cal/master_flat_n1 -cc=dark 3 3 -cfa -equalize_cfa -debayer
+register pp_uv -2pass
+seqapplyreg pp_uv
+stack r_pp_uv rej w 3 3 -norm=addscale -weight=noise -32b -out=/Users/USER/Veil-work/results/UVIR_RGB_linear
+close

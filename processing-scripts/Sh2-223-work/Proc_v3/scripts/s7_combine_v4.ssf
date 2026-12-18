@@ -1,0 +1,6 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work/Proc_v3/out
+load SHO_starless_hp_v4
+pm "min($SHO_starless_hp_v4$ + 0.9 * $UVIR_stars_balanced_st$, 1)"
+save SHO_with_stars_v4
+savejpg SHO_with_stars_v4 95

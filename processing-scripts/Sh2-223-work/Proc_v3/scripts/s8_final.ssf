@@ -1,0 +1,7 @@
+requires 1.4.0
+cd /Users/USER/Sh2-223-work/Proc_v3/out
+load SHO_starless_hp_v5
+pm "min($SHO_starless_hp_v5$ + 0.85 * $UVIR_stars_balanced_st$, 1)"
+save Sh2-223_SHO_final_v3_stored-orientation
+savejpg Sh2-223_SHO_final_v3_stored-orientation 95
+savetif Sh2-223_SHO_final_v3_stored-orientation
