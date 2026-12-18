@@ -1,26 +1,139 @@
 ---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../../layouts/Base.astro';
 import { PHOTO_BASE } from '../../data/site';
 import photos from '../../data/photos.json';
 
 export function getStaticPaths() {
-  // Photos with an `original` link straight to the full-size file, so they have no page of their own.
-  return (photos as any[])
-    .filter((p) => !p.original)
-    .map((p) => ({ params: { slug: p.slug }, props: { photo: p } }));
+  // View images live in src/assets/gallery/. Plate-solve results (from the johnbhammer-photos
+  // repo) live in src/data/solves/<original file name without extension>.json.
+  const views = import.meta.glob<{ default: ImageMetadata }>('/src/assets/gallery/*.{jpg,jpeg,png}', { eager: true });
+  const solves = import.meta.glob<{ default: any }>('/src/data/solves/*.json', { eager: true });
+  return (photos as any[]).map((photo) => {
+    const view = views[`/src/assets/gallery/${photo.view}`]?.default;
+    if (!view) throw new Error(`Missing view image src/assets/gallery/${photo.view}`);
+    const stem = photo.original ? photo.original.replace(/\.[^.]+$/, '') : '';
+    const solve = stem ? solves[`/src/data/solves/${stem}.json`]?.default : undefined;
+    return { params: { slug: photo.slug }, props: { photo, view, solve } };
+  });
 }
-const { photo } = Astro.props;
+
+const { photo, view, solve } = Astro.props;
+const solved = solve && solve.solved === true;
+const objects: any[] = solved ? solve.objects ?? [] : [];
+
+const TYPES: Record<string, string> = {
+  HII: 'HII region', Neb: 'Nebula', EmN: 'Emission nebula', RfN: 'Reflection nebula',
+  DrkN: 'Dark nebula', 'Cl+N': 'Cluster with nebulosity', OCl: 'Open cluster',
+  GCl: 'Globular cluster', '*Ass': 'Asterism', G: 'Galaxy', GPair: 'Galaxy pair',
+  GTrpl: 'Galaxy triplet', GGroup: 'Galaxy group', PN: 'Planetary nebula',
+  SNR: 'Supernova remnant', Nova: 'Nova',
+};
+
+let field: Record<string, string> | null = null;
+if (solved) {
+  const [h, m, s] = solve.center.ra_hms.split(':');
+  const [d, dm, ds] = solve.center.dec_dms.split(':');
+  const north = Math.abs(solve.north_angle_deg).toFixed(1);
+  const turn = solve.north_angle_deg < 0 ? 'counter-clockwise' : 'clockwise';
+  field = {
+    'Field of view': `${solve.fov_deg[0].toFixed(2)}° × ${solve.fov_deg[1].toFixed(2)}°`,
+    'Image scale': `${solve.scale_arcsec_per_px.toFixed(2)}″ per pixel`,
+    'Centre (J2000)': `${h}h ${m}m ${Math.round(parseFloat(s))}s, ${d}° ${dm}′ ${ds}″`,
+    'North': `${north}° ${turn} from straight up`,
+  };
+}
+const cls = (o: any) => `marker ${o.large ? 'cross' : 'ring'}${o.fx > 0.55 ? ' flip' : ''}`;
+const style = (o: any) =>
+  `left:${(o.fx * 100).toFixed(2)}%;top:${(o.fy * 100).toFixed(2)}%;` +
+  (o.large ? '' : `width:max(26px,${(o.diameter_frac * 100).toFixed(2)}%);`);
 ---
-<Base title={photo.title} description={photo.caption} ogImage={new URL(`${PHOTO_BASE}/${photo.file}`, Astro.site).href}>
+<Base title={photo.title} description={photo.caption} ogImage={new URL(`/thumbs/${photo.thumb}`, Astro.site).href}>
   <p><a href="/gallery/">← Gallery</a></p>
   <h1>{photo.title}</h1>
-  <img src={`${PHOTO_BASE}/${photo.file}`} alt={photo.title} width={photo.width} height={photo.height} style="border-radius:10px;border:1px solid var(--line)" />
   <p class="lede">{photo.caption}</p>
+
+  <div class="detail">
+  <div class="viewer" id="viewer">
+    <Image src={view} alt={photo.alt ?? photo.title} widths={[640, 960, 1200, 1800]}
+      sizes="(min-width: 960px) 700px, 100vw" loading="eager" />
+    {objects.length > 0 && (
+      <div class="overlay" aria-hidden="true">
+        {objects.map((o) => (
+          <div class={cls(o)} style={style(o)}><span class="tag">{o.name}</span></div>
+        ))}
+      </div>
+    )}
+  </div>
+
+  <div class="info">
+  <p class="actions">
+    {objects.length > 0 && <button type="button" class="button ghost" id="toggle" aria-pressed="false" hidden>Show annotations</button>}
+    {photo.original && <a class="button" href={`${PHOTO_BASE}/${photo.original}`} target="_blank" rel="noopener">Open full-size original{photo.originalInfo ? ` (${photo.originalInfo})` : ''}</a>}
+    {photo.astrobin && <a class="button ghost" href={photo.astrobin} target="_blank" rel="noopener">View on AstroBin</a>}
+  </p>
+  {objects.length > 0 && <p class="meta hint">On a computer, hover over the image to see labels. On a phone, use the button.</p>}
+
   <dl class="facts">
     <dt>Target</dt><dd>{photo.target}</dd>
     <dt>Date</dt><dd>{photo.date}</dd>
     <dt>Equipment</dt><dd>{photo.equipment}</dd>
     <dt>Exposure</dt><dd>{photo.exposure}</dd>
+    {field && Object.entries(field).map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
   </dl>
+
+  {objects.length > 0 && (
+    <>
+      <h2>In this field</h2>
+      <ul class="objects">
+        {objects.map((o) => (
+          <li>{o.name}{TYPES[o.type] ? <span class="meta"> · {TYPES[o.type]}</span> : null}</li>
+        ))}
+      </ul>
+      <p class="meta">Plate solved with <a href="https://www.hnsky.org/astap.htm" rel="noopener">ASTAP</a>. Object positions from <a href="https://github.com/mattiaverga/OpenNGC" rel="noopener">OpenNGC</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>). The catalog lists NGC and IC objects only, so other named features in the frame are not labelled.</p>
+    </>
+  )}
   {photo.rawUrl && <p><a class="button ghost" href={photo.rawUrl} rel="noopener" target="_blank">Download the RAW original</a></p>}
+  </div>
+  </div>
 </Base>
+
+<script>
+  const viewer = document.getElementById('viewer');
+  const btn = document.getElementById('toggle') as HTMLButtonElement | null;
+  if (viewer && btn) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const on = viewer.classList.toggle('show');
+      btn.setAttribute('aria-pressed', String(on));
+      btn.textContent = on ? 'Hide annotations' : 'Show annotations';
+    });
+  }
+</script>
+
+<style>
+  .detail { display: grid; gap: 1rem 2rem; margin-top: 1rem; }
+  @media (min-width: 900px) { .detail { grid-template-columns: max-content minmax(0, 1fr); align-items: start; } }
+  .info > :first-child { margin-top: 0; }
+  .info h2 { margin-top: 1.5rem; font-size: 1.15rem; }
+  .viewer { position: relative; width: fit-content; max-width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+  .viewer :global(img) { display: block; width: auto; height: auto; max-width: 100%; max-height: 85vh; }
+  .overlay { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .2s; }
+  .viewer.show .overlay { opacity: 1; }
+  @media (hover: hover) and (pointer: fine) { .viewer:hover .overlay { opacity: 1; } }
+  .marker { position: absolute; transform: translate(-50%, -50%); }
+  .marker.ring { aspect-ratio: 1; border: 2px solid #ffd600; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+  .marker.cross { width: 28px; height: 28px; }
+  .marker.cross::before, .marker.cross::after { content: ''; position: absolute; background: #ffd600; box-shadow: 0 0 0 1px rgba(0,0,0,.6); }
+  .marker.cross::before { left: 0; right: 0; top: calc(50% - 1px); height: 2px; }
+  .marker.cross::after { top: 0; bottom: 0; left: calc(50% - 1px); width: 2px; }
+  .tag { position: absolute; top: 50%; left: calc(100% + 6px); transform: translateY(-50%); width: max-content; max-width: 10.5em; line-height: 1.2; color: #ffd600; font-size: .85rem; font-weight: 600; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 0 6px #000; }
+  @media (max-width: 520px) { .tag { font-size: .75rem; } }
+  .marker.flip .tag { left: auto; right: calc(100% + 6px); }
+  .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 .25rem; }
+  .hint { margin-top: 0; }
+  .objects { padding-left: 1.2rem; }
+  button.button { font: inherit; font-weight: 600; cursor: pointer; }
+  .button[hidden] { display: none; }
+</style>

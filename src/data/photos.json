@@ -3,6 +3,7 @@
     "slug": "ngc7000-2026-reprocess-claude",
     "title": "NGC 7000, 2026 reprocess with Claude",
     "thumb": "ngc7000-2026-reprocess-claude.jpg",
+    "view": "ngc7000-2026-reprocess-claude.jpg",
     "original": "2026_Reprocess.png",
     "originalInfo": "PNG, 27 MB",
     "alt": "NGC 7000, the North America Nebula, in my 2026 reprocess with Claude: a pink and gold nebula with a darker background and a dark dust lane at lower right",
@@ -13,12 +14,14 @@
     "equipment": "Canon EOS Rebel T7, Apertura 60ED f/6 refractor, Antlia Triband RGB Ultra filter",
     "exposure": "99 x 180 s",
     "caption": "NGC 7000, the North America Nebula: my 2026 reprocess of the July 2023 data, made with Claude.",
+    "astrobin": null,
     "rawUrl": null
   },
   {
     "slug": "ngc7000-2025-reprocess",
     "title": "NGC 7000, 2025 reprocess",
     "thumb": "ngc7000-2025-reprocess.jpg",
+    "view": "ngc7000-2025-reprocess.jpg",
     "original": "2025_Reprocess.png",
     "originalInfo": "PNG, 45 MB",
     "alt": "NGC 7000, the North America Nebula, in my 2025 reprocess: a brighter red and orange nebula filling the frame, with a dark dust lane at lower right",
@@ -29,12 +32,14 @@
     "equipment": "Canon EOS Rebel T7, Apertura 60ED f/6 refractor, Antlia Triband RGB Ultra filter",
     "exposure": "99 x 180 s",
     "caption": "NGC 7000, the North America Nebula: my 2025 reprocess of the July 2023 data.",
+    "astrobin": null,
     "rawUrl": null
   },
   {
     "slug": "ngc7000-2023-original",
     "title": "NGC 7000, 2023 edit",
     "thumb": "ngc7000-2023-original.jpg",
+    "view": "ngc7000-2023-original.jpg",
     "original": "2023_original.png",
     "originalInfo": "PNG, 13 MB",
     "alt": "NGC 7000, the North America Nebula, in my 2023 edit: a dim, deep red nebula with dark dust lanes and many small stars",
@@ -45,6 +50,7 @@
     "equipment": "Canon EOS Rebel T7, Apertura 60ED f/6 refractor, Antlia Triband RGB Ultra filter",
     "exposure": "99 x 180 s",
     "caption": "NGC 7000, the North America Nebula: my original 2023 edit of the July 2023 data, heavily cropped.",
+    "astrobin": null,
     "rawUrl": null
   }
 ]

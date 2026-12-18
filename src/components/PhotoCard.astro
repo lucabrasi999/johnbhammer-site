@@ -1,24 +1,18 @@
 ---
-import { PHOTO_BASE } from '../data/site';
-// Two kinds of photo:
-//  - `thumb` + `original`: a small thumbnail in public/thumbs/ that links straight to the
-//    full-size original in S3 (served from /photos/).
-//  - `file`: a web-sized image served from /photos/, linking to its own page in /gallery/<slug>/.
+// A gallery card: a small thumbnail (public/thumbs/) that links to the photo's own page,
+// /gallery/<slug>/, which has the larger view, the annotation overlay and the link to the
+// full-size original in S3.
 interface Props {
-  slug: string; title: string; width: number; height: number;
-  file?: string; thumb?: string; original?: string; originalInfo?: string; alt?: string;
-  target?: string; date?: string;
+  slug: string; title: string; thumb: string; width: number; height: number;
+  alt?: string; target?: string; date?: string;
 }
-const { slug, title, width, height, file, thumb, original, originalInfo, alt, target, date } = Astro.props;
-const href = original ? `${PHOTO_BASE}/${original}` : `/gallery/${slug}/`;
-const src = thumb ? `/thumbs/${thumb}` : `${PHOTO_BASE}/${file}`;
-const external = original ? { target: '_blank', rel: 'noopener' } : {};
+const { slug, title, thumb, width, height, alt, target, date } = Astro.props;
 ---
-<a class="card" href={href} {...external}>
-  <img class={thumb ? 'thumb' : undefined} src={src} alt={alt ?? title} width={width} height={height} loading="lazy" decoding="async" />
+<a class="card" href={`/gallery/${slug}/`}>
+  <img class="thumb" src={`/thumbs/${thumb}`} alt={alt ?? title} width={width} height={height} loading="lazy" decoding="async" />
   <div class="body">
     <h3>{title}</h3>
     <div class="meta">{[target, date].filter(Boolean).join(' · ')}</div>
-    {original && <div class="meta">Open the full-size original{originalInfo ? ` (${originalInfo})` : ''}</div>}
+    <div class="meta">View larger, with object labels</div>
   </div>
 </a>

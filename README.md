@@ -18,6 +18,7 @@ npm run build    # writes the finished site to dist/
 | ----------------------- | ---------------------------------------- |
 | Site title, tagline     | `src/data/site.ts`                       |
 | Gallery photos          | `src/data/photos.json`                   |
+| Photo overlay data      | `src/data/solves/*.json` (from the photos repo) |
 | My edit vs. Claude's    | `src/data/comparisons.json`              |
 | Blog posts              | add a `.md` file in `src/content/blog/`  |
 | About page              | `src/pages/about.astro`                  |
@@ -40,13 +41,24 @@ Set `draft: true` in the front matter to hide a post until it's ready.
 
 ### Adding a photo
 
-1. Make a small thumbnail (a 4:5 JPEG, about 640 x 800 px) and save it in `public/thumbs/`.
-2. Upload the full-size original to the `photos/` folder of the S3 bucket (S3 console, drag and drop). The file keeps its name.
-3. Add an entry to `src/data/photos.json` with `thumb` (the thumbnail's file name), `original` (the S3 file name, exactly as uploaded), `originalInfo` (for example `PNG, 45 MB`) and `alt`. On the Gallery page, the thumbnail links straight to `/photos/<original>`.
+Each photo has its own page at `/gallery/<slug>/`: a web-sized image, an optional object overlay (hover on a computer, a button on a phone), the field data, and links to the full-size original and AstroBin.
+
+1. Push the finished original to the private `johnbhammer-photos` repo (`originals/`) and add its target position to `solve-hints.json` there. A GitHub Action uploads it to the `photos/` folder of the S3 bucket and plate solves it into `solves/<name>.json`. (Run `git pull` there afterwards, because the Action commits the result.)
+2. Copy `solves/<name>.json` from that repo to `src/data/solves/` here. The file name must match the original's name without its extension. Skip this if the image did not solve and you do not want an overlay.
+3. Make a web-sized JPEG (about 1800 px on the long side, no metadata) and save it in `src/assets/gallery/`.
+4. Make a small thumbnail (a 4:5 JPEG, about 640 x 800 px) and save it in `public/thumbs/`.
+5. Add an entry to `src/data/photos.json`:
+   - `slug`, `title`, `alt`, `caption`, `date` (a year), `target`, `equipment`, `exposure`
+   - `thumb` (file in `public/thumbs/`), `width` and `height` of the thumbnail
+   - `view` (file in `src/assets/gallery/`)
+   - `original` (the S3 file name, exactly as uploaded) and `originalInfo` (for example `PNG, 45 MB`)
+   - `astrobin` (optional): the link to the image on AstroBin. It adds a "View on AstroBin" button to the photo's page. Use `null` if there is none.
 
 ## Photos are not stored in Git
 
-Only the small thumbnails (`public/thumbs/`) and the placeholder images are in Git. Full-size originals, and especially RAW/FITS files, are ignored by `.gitignore` so the repository stays small and builds stay fast. They are uploaded to S3 separately. Set `PUBLIC_PHOTO_BASE` at build time to point the site at wherever they're served from (default: `/photos`).
+Only the small thumbnails (`public/thumbs/`), the web-sized viewer images (`src/assets/gallery/`), the small overlay files (`src/data/solves/`) and the placeholder images are in Git. Full-size originals, and especially RAW/FITS files, are ignored by `.gitignore` so the repository stays small and builds stay fast. They live in the private `johnbhammer-photos` repo and are uploaded to S3 by its Action. Set `PUBLIC_PHOTO_BASE` at build time to point the site at wherever they're served from (default: `/photos`).
+
+Object labels come from [OpenNGC](https://github.com/mattiaverga/OpenNGC) (CC BY-SA 4.0); each photo page credits it.
 
 ## Deployment
 

@@ -1,0 +1,64 @@
+{
+ "schema": 1,
+ "image": "2025_Reprocess.png",
+ "image_sha256": "60b774894a9bd157b5ce0cf2f82931f5473dd0aabe2304d17493823cc73246c7",
+ "hint_key": "66b34ff520e9d49e",
+ "size_px": [
+  3348,
+  5226
+ ],
+ "solved": true,
+ "solver": "ASTAP (D05 star database)",
+ "center": {
+  "ra_deg": 314.64052,
+  "dec_deg": 44.42217,
+  "ra_hms": "20:58:33.7",
+  "dec_dms": "+44:25:20"
+ },
+ "scale_arcsec_per_px": 2.079,
+ "fov_deg": [
+  1.933,
+  3.017
+ ],
+ "north_angle_deg": -4.22,
+ "mirrored": false,
+ "catalogue": "OpenNGC (CC-BY-SA-4.0), https://github.com/mattiaverga/OpenNGC",
+ "objects": [
+  {
+   "name": "NGC 7000 (North America Nebula)",
+   "type": "HII",
+   "size_arcmin": 120.0,
+   "fx": 0.4293,
+   "fy": 0.4677,
+   "diameter_frac": 1.0346,
+   "large": true
+  },
+  {
+   "name": "NGC 6997",
+   "type": "Cl+N",
+   "size_arcmin": 6.9,
+   "fx": 0.6666,
+   "fy": 0.4221,
+   "diameter_frac": 0.0595,
+   "large": false
+  },
+  {
+   "name": "NGC 6989",
+   "type": "OCl",
+   "size_arcmin": 5.4,
+   "fx": 0.8723,
+   "fy": 0.2089,
+   "diameter_frac": 0.0466,
+   "large": false
+  },
+  {
+   "name": "NGC 6996",
+   "type": "*Ass",
+   "size_arcmin": null,
+   "fx": 0.6463,
+   "fy": 0.1432,
+   "diameter_frac": 0.0,
+   "large": false
+  }
+ ]
+}
