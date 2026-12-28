@@ -49,7 +49,7 @@ Each photo has its own page at `/gallery/<slug>/`: a web-sized image, an optiona
 4. Make a small thumbnail (a 4:5 JPEG, about 640 x 800 px) and save it in `public/thumbs/`.
 5. Add an entry to `src/data/photos.json`:
    - `slug`, `title`, `alt`, `caption`, `date` (a year), `target`, `equipment`, `exposure`
-   - `added`: the day the photo was added to the site (`YYYY-MM-DD`). The Gallery is sorted by it, newest first.
+   - `submitted`: the day the photo was first added to the site (`YYYY-MM-DD`). The Gallery is grouped by it, newest first. Do not change it when you replace the photo with a newer version.
    - `post` (optional): the file name, without `.md`, of the blog post about the photo. It adds a "Read the blog post" button to the photo's page.
    - `thumb` (file in `public/thumbs/`), `width` and `height` of the thumbnail
    - `view` (file in `src/assets/gallery/`)
