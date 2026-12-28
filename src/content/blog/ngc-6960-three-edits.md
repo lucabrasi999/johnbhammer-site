@@ -61,7 +61,7 @@ This version is brighter, but the sky brightened along with the nebula, so the f
 
 *My 2026 reprocess with Claude, which does the heavy lifting now, as I described in [How I process my astrophotography images](/blog/my-astrophotography-processing-tools/).*
 
-For this version, I still used Siril, but I dropped Deep Sky Stacker, introduced GraXpert, and relied heavily on Claude. It launched and managed both Siril and GraXpert using the command line and it created Python scripts to help refine the image. Image processing is highly mathematical, so it leveraged calculated values, using my input. Sometimes, I would give it commands similar to "Version A is too dark, Version B is too bright. Can you split the difference between them?" And it would figure out how to reprocess.
+For this version, I still used Siril, but I dropped Deep Sky Stacker, introduced GraXpert, and relied heavily on Claude. It launched and managed both Siril and GraXpert using the command line and it created Python scripts to help refine the image. Image processing is highly mathematical, so it leveraged calculated values, using my input. Sometimes, I would give it commands similar to *"Version A is too dark, Version B is too bright. Can you split the difference between them?"* And it would figure out how to reprocess.
 
 ## What changed
 
