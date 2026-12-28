@@ -53,7 +53,7 @@ I did not perform any star removal and was stretching the entire image. I was st
 
 *My 2023 revision of the same data.*
 
-For this version, I used star removal. The sky is darker, so the nebula is easier to pick out, but the filaments are still faint, and the sky shifts from red at the top to blue at the bottom.
+For this version, I used StarNet to remove the stars, then processed and stretched the star and starless files separately. The sky is darker, so the nebula is easier to pick out, but the filaments are still faint, and the sky shifts from red at the top to blue at the bottom.
 
 ## 2026: reprocessed with Claude
 
@@ -69,17 +69,18 @@ I am not sure if I like the Teal in this image yet, but I do like how Claude hel
 
 ## What changed
 
-At a high level, the three versions differ in four ways.
+At a high level, the three versions differ in five ways.
 
 <table class="versions">
 <thead>
 <tr><th scope="col">Difference</th><th scope="col" class="year"><span>2023</span> edit</th><th scope="col" class="year"><span>2023</span> revision</th><th scope="col" class="year"><span>2026</span> reprocess</th></tr>
 </thead>
 <tbody>
+<tr><th scope="row">Stacking</th><td data-label="2023 edit">Deep Sky Stacker.</td><td data-label="2023 revision">Deep Sky Stacker.</td><td data-label="2026 reprocess">Siril, for calibration, alignment and stacking.</td></tr>
 <tr><th scope="row">Background</th><td data-label="2023 edit">Bright, gray-blue sky.</td><td data-label="2023 revision">Darker, but still uneven.</td><td data-label="2026 reprocess">Even, near-black sky.</td></tr>
 <tr><th scope="row">Brightness and detail</th><td data-label="2023 edit">Nebula only slightly lifted above the background.</td><td data-label="2023 revision">Nebula only slightly lifted above the background.</td><td data-label="2026 reprocess">Much brighter, so the fine filaments stand out, along with fainter patches of gas across the frame.</td></tr>
 <tr><th scope="row">Color</th><td data-label="2023 edit">Mostly pale gray and dull red.</td><td data-label="2023 revision">Mostly pale gray and dull red.</td><td data-label="2026 reprocess">Separated into teal, orange and red.</td></tr>
-<tr><th scope="row">Noise and stars</th><td data-label="2023 edit">No star removal. No GraXpert.</td><td data-label="2023 revision">Star removal. No GraXpert.</td><td data-label="2026 reprocess">Stars separated from the nebula with StarNet2, each processed on its own, then combined again. Star colors calibrated against star catalog data. <a href="https://www.graxpert.com/">GraXpert</a> used to reduce noise in the nebula. Stars slightly shrunk, so they are smaller and less dominant.</td></tr>
+<tr><th scope="row">Noise and stars</th><td data-label="2023 edit">No star removal. No GraXpert.</td><td data-label="2023 revision">Used StarNet to remove the stars, then processed and stretched the star and starless files separately. No GraXpert.</td><td data-label="2026 reprocess">Stars separated from the nebula with StarNet2, each processed on its own, then combined again. Star colors calibrated against star catalog data. <a href="https://www.graxpert.com/">GraXpert</a> used to reduce noise in the nebula. Stars slightly shrunk, so they are smaller and less dominant.</td></tr>
 </tbody>
 </table>
 
