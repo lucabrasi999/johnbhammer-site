@@ -45,7 +45,7 @@ I leveraged Claude for the 2026 reprocess. It used only 80 of the 100 lights, an
 
 *My original 2023 processing, from the same month as my NGC 7000 data, when I was still learning [Siril](https://siril.org/).*
 
-You can see the nebula, but the filaments are faint, and the sky shifts from red at the top to blue at the bottom.
+You can see the nebula, but the filaments are faint, and the sky shifts from red at the top to blue at the bottom. I did not perform any star removal and was stretching the entire image.
 
 ## 2023: a brighter revision
 
@@ -53,7 +53,7 @@ You can see the nebula, but the filaments are faint, and the sky shifts from red
 
 *My 2023 revision of the same data.*
 
-This version is brighter, but the sky brightened along with the nebula, so the filaments look washed out.
+This version is brighter, but the sky brightened along with the nebula. I was still uncomfortable with star removal and while I was trying to increase the stretch on the nebulosity, I managed to "wash out" the entire image.
 
 ## 2026: reprocessed with Claude
 
