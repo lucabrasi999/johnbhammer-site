@@ -73,7 +73,7 @@ At a high level, the three versions differ in four ways.
 
 <table class="versions">
 <thead>
-<tr><th scope="col">Difference</th><th scope="col">2023 edit</th><th scope="col">2023 revision</th><th scope="col">2026 reprocess</th></tr>
+<tr><th scope="col">Difference</th><th scope="col" class="year"><span>2023</span> edit</th><th scope="col" class="year"><span>2023</span> revision</th><th scope="col" class="year"><span>2026</span> reprocess</th></tr>
 </thead>
 <tbody>
 <tr><th scope="row">Background</th><td data-label="2023 edit">Bright, gray-blue sky.</td><td data-label="2023 revision">Darker, but still uneven.</td><td data-label="2026 reprocess">Even, near-black sky.</td></tr>
