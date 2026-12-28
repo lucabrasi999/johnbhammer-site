@@ -69,3 +69,15 @@ At a high level, the three versions differ in four ways.
 - **Brightness and detail.** In both 2023 versions the nebula is only slightly lifted above the background. The 2026 version is much brighter, so the fine filaments stand out, along with fainter patches of gas across the frame.
 - **Color.** The 2023 versions are mostly pale gray and dull red. 2026 separates the color into teal, orange and red.
 - **Noise and stars.** For the 2026 version, the stars and the nebula were processed separately and then combined again, the star colors were calibrated against star catalog data, and [GraXpert](https://www.graxpert.com/) was used to reduce noise in the nebula. The stars are also smaller and less dominant. Claude did this by separating the stars from the nebula with StarNet2, brightening the nebula on its own, then slightly shrinking the stars before adding them back.
+
+## How did the stars shrink so much in the 2026 version?
+
+The stars and the nebula were brightened separately. When you brighten a whole image to bring out faint gas, the stars get brighter and fatter too. Claude avoided that by working on them separately:
+
+1. **Separate the stars.** [StarNet2](https://siril.readthedocs.io/en/1.2/processing/stars/starnet.html), run through Siril, removed the stars from the stacked image. That left one image with only the nebula and a second layer with only the stars.
+2. **Brighten the nebula on its own.** The faint gas came up without the stars growing along with it.
+3. **Shrink the stars.** Claude ran a filter called erosion on the star layer. For each pixel, erosion looks at the pixels right next to it and keeps the darkest value. At the edge of a star, that is dark sky, so a thin layer is trimmed off all the way around. In the middle of a bright star, the neighbors are bright too, so the core stays bright. Claude ran it twice, then mixed the result with the untouched stars to keep the effect gentle.
+4. **Meet in the middle.** I compared a version with full-size stars to one with the smaller stars, and I asked for something halfway between. Claude averaged the two star layers 50/50.
+5. **Put the stars back.** The star layer was added to the nebula with a screen blend, which brightens the image without blowing out the star cores.
+
+Several programs did the work. Siril calibrated, aligned and stacked the frames, StarNet2 separated the stars, and GraXpert reduced the noise in the nebula. A Python script that Claude wrote handled the finishing, including steps 2 through 5. Python wasn't essential, because Siril and Photoshop can also shrink stars and blend layers by hand. The script made it easy to compare versions with exact settings and to repeat the one I picked.
