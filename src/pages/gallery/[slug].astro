@@ -81,6 +81,7 @@ const style = (o: any) =>
     {objects.length > 0 && <button type="button" class="button ghost" id="toggle" aria-pressed="false" hidden>Show annotations</button>}
     {photo.original && <a class="button" href={`${PHOTO_BASE}/${photo.original}`} target="_blank" rel="noopener">Open full-size original{photo.originalInfo ? ` (${photo.originalInfo})` : ''}</a>}
     {photo.astrobin && <a class="button ghost" href={photo.astrobin} target="_blank" rel="noopener">View on AstroBin</a>}
+    {photo.post && <a class="button ghost" href={`/blog/${photo.post}/`}>Read the blog post</a>}
   </p>
   {objects.length > 0 && <p class="meta hint">On a computer, hover over the image to see labels. On a phone, use the button.</p>}
   {legend.length > 1 && (

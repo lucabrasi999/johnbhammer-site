@@ -2,10 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import PhotoCard from '../../components/PhotoCard.astro';
 import photos from '../../data/photos.json';
-const sorted = [...photos].sort((a, b) => b.date.localeCompare(a.date));
+// Newest first, by the day each photo was added to the site. Photos added on the same day keep their order in photos.json.
+const sorted = [...photos].sort((a, b) => b.added.localeCompare(a.added));
 ---
 <Base title="Gallery" description="Astrophotography gallery">
   <h1>Gallery</h1>
-  <p class="lede">Click an image to see it larger, switch on the object labels, and open the full-size original. The three NGC 7000 images are different edits of the same July 2023 data; <a href="/blog/ngc-7000-three-edits/">read about them</a>.</p>
+  <p class="lede">Click an image to see it larger, switch on the object labels, and open the full-size original. For each target, the three images are different edits of the same July 2023 data; read about <a href="/blog/ngc-7000-three-edits/">NGC 7000</a> and <a href="/blog/ngc-6960-three-edits/">NGC 6960</a>.</p>
   <div class="grid">{sorted.map((p) => <PhotoCard {...p} />)}</div>
 </Base>

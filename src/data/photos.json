@@ -10,11 +10,13 @@
     "width": 640,
     "height": 800,
     "date": "2026",
+    "added": "2026-12-28",
     "target": "NGC 6960",
     "equipment": "Canon EOS Rebel T7, Apertura 60ED f/6 refractor, Antlia Triband RGB Ultra filter",
     "exposure": "80 x 180 s",
-    "caption": "",
+    "caption": "NGC 6960, the Western Veil Nebula: my 2026 reprocess of the July 2023 data, made with Claude.",
     "astrobin": null,
+    "post": "ngc-6960-three-edits",
     "rawUrl": null
   },
   {
@@ -28,10 +30,12 @@
     "width": 640,
     "height": 800,
     "date": "2023",
+    "added": "2026-12-28",
     "target": "NGC 6960",
     "equipment": "Canon EOS Rebel T7, Apertura 60ED f/6 refractor, Antlia Triband RGB Ultra filter",
-    "caption": "",
+    "caption": "NGC 6960, the Western Veil Nebula: a second version of my 2023 edit of the July 2023 data, with a darker background.",
     "astrobin": null,
+    "post": "ngc-6960-three-edits",
     "rawUrl": null
   },
   {
@@ -45,10 +49,12 @@
     "width": 640,
     "height": 800,
     "date": "2023",
+    "added": "2026-12-28",
     "target": "NGC 6960",
     "equipment": "Canon EOS Rebel T7, Apertura 60ED f/6 refractor, Antlia Triband RGB Ultra filter",
-    "caption": "",
+    "caption": "NGC 6960, the Western Veil Nebula: my original 2023 edit of the July 2023 data.",
     "astrobin": null,
+    "post": "ngc-6960-three-edits",
     "rawUrl": null
   },
   {
@@ -62,11 +68,13 @@
     "width": 640,
     "height": 800,
     "date": "2026",
+    "added": "2026-12-17",
     "target": "NGC 7000",
     "equipment": "Canon EOS Rebel T7, Apertura 60ED f/6 refractor, Antlia Triband RGB Ultra filter",
     "exposure": "99 x 180 s",
     "caption": "NGC 7000, the North America Nebula: my 2026 reprocess of the July 2023 data, made with Claude.",
     "astrobin": "https://app.astrobin.com/u/jbhammer?i=h12tgk&r=C",
+    "post": "ngc-7000-three-edits",
     "rawUrl": null
   },
   {
@@ -80,11 +88,13 @@
     "width": 640,
     "height": 800,
     "date": "2025",
+    "added": "2026-12-17",
     "target": "NGC 7000",
     "equipment": "Canon EOS Rebel T7, Apertura 60ED f/6 refractor, Antlia Triband RGB Ultra filter",
     "exposure": "99 x 180 s",
     "caption": "NGC 7000, the North America Nebula: my 2025 reprocess of the July 2023 data.",
     "astrobin": "https://app.astrobin.com/u/jbhammer?i=h12tgk&r=B",
+    "post": "ngc-7000-three-edits",
     "rawUrl": null
   },
   {
@@ -98,11 +108,13 @@
     "width": 640,
     "height": 800,
     "date": "2023",
+    "added": "2026-12-17",
     "target": "NGC 7000",
     "equipment": "Canon EOS Rebel T7, Apertura 60ED f/6 refractor, Antlia Triband RGB Ultra filter",
     "exposure": "99 x 180 s",
     "caption": "NGC 7000, the North America Nebula: my original 2023 edit of the July 2023 data, heavily cropped.",
     "astrobin": "https://app.astrobin.com/u/jbhammer?i=h12tgk&r=0",
+    "post": "ngc-7000-three-edits",
     "rawUrl": null
   }
 ]
