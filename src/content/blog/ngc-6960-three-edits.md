@@ -5,9 +5,9 @@ date: 2026-12-28T12:00:00Z
 category: astro
 tags: ['NGC 6960', 'processing', 'Siril', 'GraXpert']
 cover: '../../assets/blog/ngc6960-triptych.jpg'
-coverAlt: 'Three versions of NGC 6960, the Western Veil Nebula, side by side: a dim 2023 edit, a brighter 2023 revision on a gray-blue sky and a teal and orange 2026 reprocess on a near-black sky'
+coverAlt: 'Three versions of NGC 6960, the Western Veil Nebula, side by side: a washed-out 2023 edit on a gray-blue sky, a darker 2023 revision and a teal and orange 2026 reprocess on a near-black sky'
 ---
-![Three versions of NGC 6960, the Western Veil Nebula, side by side: a dim 2023 edit, a brighter 2023 revision on a gray-blue sky and a teal and orange 2026 reprocess on a near-black sky](../../assets/blog/ngc6960-triptych.jpg)
+![Three versions of NGC 6960, the Western Veil Nebula, side by side: a washed-out 2023 edit on a gray-blue sky, a darker 2023 revision and a teal and orange 2026 reprocess on a near-black sky](../../assets/blog/ngc6960-triptych.jpg)
 
 *Left to right: my 2023 edit, my 2023 revision and my 2026 reprocess with Claude. All three are cropped here to the brightest part of the nebula.*
 
@@ -41,19 +41,19 @@ I leveraged Claude for the 2026 reprocess. It used only 80 of the 100 lights, an
 
 ## 2023: still learning Siril
 
-[![NGC 6960, my 2023 edit: pale and dim red filaments on a dark sky full of stars](../../assets/blog/ngc6960-2023-recomposed.jpg)](/gallery/ngc6960-2023-recomposed/ "View larger, with object labels")
+[![NGC 6960, my 2023 edit: pale and dim red filaments on a gray-blue sky full of stars](../../assets/blog/ngc6960-2023-edit.jpg)](/gallery/ngc6960-2023-edit/ "View larger, with object labels")
 
 *My original 2023 processing, from the same month as my NGC 7000 data, when I was still learning [Siril](https://siril.org/).*
 
-You can see the nebula, but the filaments are faint, and the sky shifts from red at the top to blue at the bottom. I did not perform any star removal and was stretching the entire image.
+I did not perform any star removal and was stretching the entire image. I was still uncomfortable with star removal and while I was trying to increase the stretch on the nebulosity, I managed to "wash out" the entire image.
 
-## 2023: a brighter revision
+## 2023: a revision with star removal
 
-[![NGC 6960, my 2023 revision: pale and dim red filaments on a gray-blue sky full of stars](../../assets/blog/ngc6960-2023-edit.jpg)](/gallery/ngc6960-2023-edit/ "View larger, with object labels")
+[![NGC 6960, my 2023 revision: pale and dim red filaments on a dark sky full of stars](../../assets/blog/ngc6960-2023-recomposed.jpg)](/gallery/ngc6960-2023-recomposed/ "View larger, with object labels")
 
 *My 2023 revision of the same data.*
 
-This version is brighter, but the sky brightened along with the nebula. I was still uncomfortable with star removal and while I was trying to increase the stretch on the nebulosity, I managed to "wash out" the entire image.
+For this version, I used star removal. The sky is darker, so the nebula is easier to pick out, but the filaments are still faint, and the sky shifts from red at the top to blue at the bottom.
 
 ## 2026: reprocessed with Claude
 
@@ -71,7 +71,7 @@ I am not sure if I like the Teal in this image yet, but I do like how Claude hel
 
 At a high level, the three versions differ in four ways.
 
-- **Background.** The first 2023 version has a dark but uneven sky. The 2023 revision has a brighter, gray-blue sky. The 2026 version has an even, near-black sky.
+- **Background.** The first 2023 version has a bright, gray-blue sky. The 2023 revision is darker but still uneven. The 2026 version has an even, near-black sky.
 - **Brightness and detail.** In both 2023 versions the nebula is only slightly lifted above the background. The 2026 version is much brighter, so the fine filaments stand out, along with fainter patches of gas across the frame.
 - **Color.** The 2023 versions are mostly pale gray and dull red. 2026 separates the color into teal, orange and red.
 - **Noise and stars.** For the 2026 version, the stars and the nebula were processed separately and then combined again, the star colors were calibrated against star catalog data, and [GraXpert](https://www.graxpert.com/) was used to reduce noise in the nebula. The stars are also smaller and less dominant. Claude did this by separating the stars from the nebula with StarNet2, brightening the nebula on its own, then slightly shrinking the stars before adding them back.
