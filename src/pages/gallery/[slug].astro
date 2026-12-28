@@ -58,10 +58,10 @@ const style = (o: any) =>
   `left:${(o.fx * 100).toFixed(2)}%;top:${(o.fy * 100).toFixed(2)}%;` +
   (o.large ? '' : `width:max(26px,${(o.diameter_frac * 100).toFixed(2)}%);`);
 ---
-<Base title={photo.title} description={photo.caption} ogImage={new URL(`/thumbs/${photo.thumb}`, Astro.site).href} astrobin={photo.astrobin ?? undefined}>
+<Base title={photo.title} description={photo.caption || photo.title} ogImage={new URL(`/thumbs/${photo.thumb}`, Astro.site).href} astrobin={photo.astrobin ?? undefined}>
   <p><a href="/gallery/">← Gallery</a></p>
   <h1>{photo.title}</h1>
-  <p class="lede">{photo.caption}</p>
+  {photo.caption && <p class="lede">{photo.caption}</p>}
 
   <div class="detail">
   <div class="viewer" id="viewer">
@@ -93,7 +93,7 @@ const style = (o: any) =>
     <dt>Target</dt><dd>{photo.target}</dd>
     <dt>Date</dt><dd>{photo.date}</dd>
     <dt>Equipment</dt><dd>{photo.equipment}</dd>
-    <dt>Exposure</dt><dd>{photo.exposure}</dd>
+    {photo.exposure && <><dt>Exposure</dt><dd>{photo.exposure}</dd></>}
     {field && Object.entries(field).map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
   </dl>
 

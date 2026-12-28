@@ -4,15 +4,19 @@
 // full-size original in S3.
 interface Props {
   slug: string; title: string; thumb: string; width: number; height: number;
-  alt?: string; target?: string; date?: string;
+  alt?: string; target?: string; date?: string; original?: string;
 }
-const { slug, title, thumb, width, height, alt, target, date } = Astro.props;
+const { slug, title, thumb, width, height, alt, target, date, original } = Astro.props;
+// Only promise object labels when the photo has a successful plate solve.
+const solves = import.meta.glob<{ default: any }>('/src/data/solves/*.json', { eager: true });
+const solve = original ? solves[`/src/data/solves/${original.replace(/\.[^.]+$/, '')}.json`]?.default : undefined;
+const labelled = solve?.solved === true && solve.objects?.length > 0;
 ---
 <a class="card" href={`/gallery/${slug}/`}>
   <img class="thumb" src={`/thumbs/${thumb}`} alt={alt ?? title} width={width} height={height} loading="lazy" decoding="async" />
   <div class="body">
     <h3>{title}</h3>
     <div class="meta">{[target, date].filter(Boolean).join(' · ')}</div>
-    <div class="meta">View larger, with object labels</div>
+    <div class="meta">{labelled ? 'View larger, with object labels' : 'View larger'}</div>
   </div>
 </a>
