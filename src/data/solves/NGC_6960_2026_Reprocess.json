@@ -1,0 +1,83 @@
+{
+ "schema": 1,
+ "image": "NGC_6960_2026_Reprocess.png",
+ "image_sha256": "2c5efe4a5ab7c98a6fd17468ea4dcc8113c847fc081bcf7d92ac6a983d53eabf",
+ "hint_key": "8b3d900e6ac49f48",
+ "catalogue_key": "dd02c73fcc353d83",
+ "logic": 2,
+ "size_px": [
+  4988,
+  3224
+ ],
+ "solved": true,
+ "solver": "ASTAP (D05 star database)",
+ "center": {
+  "ra_deg": 312.10735,
+  "dec_deg": 30.90193,
+  "ra_hms": "20:48:25.8",
+  "dec_dms": "+30:54:07"
+ },
+ "scale_arcsec_per_px": 2.081,
+ "fov_deg": [
+  2.883,
+  1.864
+ ],
+ "north_angle_deg": -87.73,
+ "mirrored": false,
+ "catalogue": "OpenNGC (CC-BY-SA-4.0), https://github.com/mattiaverga/OpenNGC; Sharpless 1959, Lynds 1962 and 1965, Barnard 1927 via CDS VizieR",
+ "objects": [
+  {
+   "name": "NGC 6960 (Veil Nebula)",
+   "id": "NGC 6960",
+   "family": "NGC",
+   "aka": [
+    "C 34",
+    "LBN 191",
+    "LBN 814"
+   ],
+   "type": "SNR",
+   "size_arcmin": 210.0,
+   "fx": 0.6126,
+   "fy": 0.22269,
+   "diameter_frac": 1.2139,
+   "large": true
+  },
+  {
+   "name": "LDN 868",
+   "id": "LDN 868",
+   "family": "LDN",
+   "aka": [],
+   "type": "DrkN",
+   "size_arcmin": 54.8,
+   "fx": 0.0585,
+   "fy": 0.31526,
+   "diameter_frac": 0.3165,
+   "large": true
+  },
+  {
+   "name": "NGC 6979",
+   "id": "NGC 6979",
+   "family": "NGC",
+   "aka": [],
+   "type": "SNR",
+   "size_arcmin": 7.0,
+   "fx": 0.1041,
+   "fy": 0.7075,
+   "diameter_frac": 0.0405,
+   "large": false
+  },
+  {
+   "name": "NGC 6974",
+   "id": "NGC 6974",
+   "family": "NGC",
+   "aka": [],
+   "type": "SNR",
+   "size_arcmin": null,
+   "fx": 0.1708,
+   "fy": 0.78108,
+   "diameter_frac": 0.0,
+   "large": false
+  }
+ ],
+ "derived_from": "NGC_6960.json: this image is the top 3224 rows of the same frame; ASTAP found no solution for it directly"
+}
