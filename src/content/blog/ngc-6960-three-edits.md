@@ -65,6 +65,8 @@ For this version, I still used Siril, but I dropped Deep Sky Stacker, introduced
 
 Image processing is highly mathematical, so it leveraged calculated values, using my input. Sometimes, I would give it commands similar to *"Version A is too dark, Version B is too bright. Can you split the difference between them?"* And it would figure out how to reprocess.
 
+I am not sure if I like the Teal in this image yet, but I do like how Claude helped me bring out the nebulosity.
+
 ## What changed
 
 At a high level, the three versions differ in four ways.
