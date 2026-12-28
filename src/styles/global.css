@@ -80,6 +80,7 @@ h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .5rem; }
 .prose th:not(.year)::first-letter, .prose tbody td:first-child::first-letter, .prose .year span { font-size: 1.1rem; }
 .prose thead th { text-align: center; background: #1b2340; border-bottom: 2px solid var(--accent); }
 .prose tbody th, .prose tbody td:first-child { font-style: italic; font-weight: 600; }
+.prose .versions tbody th { text-align: center; background: #121830; }
 @media (max-width: 640px) {
   .prose table:not(.versions) { display: block; overflow-x: auto; }
   /* .versions: each row becomes its own block, with the column name (data-label) above each cell */
