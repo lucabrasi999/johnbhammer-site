@@ -43,7 +43,7 @@ Set `draft: true` in the front matter to hide a post until it's ready.
 
 ### Tables
 
-Every table in a post gets the same style from `.prose table` in `src/styles/global.css`: a border on every cell, text centered vertically, a centered small-caps header row, and an italic small-caps left column. A normal Markdown table needs nothing extra. For a wide table that should stack on phones, copy the HTML table (`class="versions"`) in `ngc-6960-three-edits.md`.
+Every table in a post gets the same style from `.prose table` in `src/styles/global.css`: a border on every cell, text centered vertically, a centered small-caps header row, and a centered, shaded, italic small-caps left column. A normal Markdown table needs nothing extra. For a wide table that should stack on phones, copy the HTML table (`class="versions"`) in `ngc-6960-three-edits.md`.
 
 ### Adding a photo
 
