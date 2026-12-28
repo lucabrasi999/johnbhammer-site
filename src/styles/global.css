@@ -71,19 +71,22 @@ h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .5rem; }
 .filters a { padding: .25rem .8rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--muted); font-size: .9rem; }
 .filters a[aria-current='page'] { color: var(--text); border-color: #38446e; background: var(--panel); }
 .post-list .meta a.cat { font-size: inherit; font-weight: 400; }
-/* comparison table in a post: a grid on wide screens, one stacked block per row on phones */
-.versions { --edge: #4a588a; width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .95rem; }
-.versions th, .versions td { text-align: left; vertical-align: middle; padding: .65rem .75rem; border: 1px solid var(--edge); }
+/* Every table in a post: borders on each cell, text centered vertically, a centered small-caps
+   header row, and an italic small-caps left column. */
+.prose table { --edge: #4a588a; width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .95rem; }
+.prose th, .prose td { text-align: left; vertical-align: middle; padding: .65rem .75rem; border: 1px solid var(--edge); }
 /* Small caps made from capitals, so they look the same in every visitor's system font. */
-.versions th { text-transform: uppercase; letter-spacing: .05em; font-size: .85rem; line-height: 1.35; }
-.versions th:not(.year)::first-letter, .versions .year span { font-size: 1.1rem; }
-.versions thead th { background: #1b2340; border-bottom: 2px solid var(--accent); }
-.versions tbody th { font-style: italic; font-weight: 600; }
+.prose th, .prose tbody td:first-child { text-transform: uppercase; letter-spacing: .05em; font-size: .85rem; line-height: 1.35; }
+.prose th:not(.year)::first-letter, .prose tbody td:first-child::first-letter, .prose .year span { font-size: 1.1rem; }
+.prose thead th { text-align: center; background: #1b2340; border-bottom: 2px solid var(--accent); }
+.prose tbody th, .prose tbody td:first-child { font-style: italic; font-weight: 600; }
 @media (max-width: 640px) {
+  .prose table:not(.versions) { display: block; overflow-x: auto; }
+  /* .versions: each row becomes its own block, with the column name (data-label) above each cell */
   .versions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .versions, .versions tbody, .versions tr, .versions th, .versions td { display: block; }
+  .prose .versions, .versions tbody, .versions tr, .versions th, .versions td { display: block; }
   .versions tr { border: 1px solid var(--edge); border-radius: 8px; margin-bottom: 1rem; overflow: hidden; }
-  .versions tbody th { border: 0; background: #1b2340; }
-  .versions td { border: 0; border-top: 1px solid var(--edge); }
+  .prose .versions tbody th { border: 0; background: #1b2340; text-align: center; }
+  .prose .versions td { border: 0; border-top: 1px solid var(--edge); }
   .versions td::before { content: attr(data-label); display: block; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-size: .75rem; }
 }
