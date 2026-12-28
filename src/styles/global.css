@@ -71,3 +71,15 @@ h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 .5rem; }
 .filters a { padding: .25rem .8rem; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--muted); font-size: .9rem; }
 .filters a[aria-current='page'] { color: var(--text); border-color: #38446e; background: var(--panel); }
 .post-list .meta a.cat { font-size: inherit; font-weight: 400; }
+/* comparison table in a post: a grid on wide screens, one stacked block per row on phones */
+.versions { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .95rem; }
+.versions th, .versions td { text-align: left; vertical-align: top; padding: .65rem .75rem; border: 1px solid var(--line); }
+.versions thead th { background: var(--panel); }
+@media (max-width: 640px) {
+  .versions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .versions, .versions tbody, .versions tr, .versions th, .versions td { display: block; }
+  .versions tr { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 1rem; overflow: hidden; }
+  .versions th, .versions td { border: 0; }
+  .versions tbody th { background: var(--panel); }
+  .versions td::before { content: attr(data-label); display: block; color: var(--muted); font-size: .85rem; }
+}

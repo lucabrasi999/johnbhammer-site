@@ -71,10 +71,17 @@ I am not sure if I like the Teal in this image yet, but I do like how Claude hel
 
 At a high level, the three versions differ in four ways.
 
-- **Background.** The first 2023 version has a bright, gray-blue sky. The 2023 revision is darker but still uneven. The 2026 version has an even, near-black sky.
-- **Brightness and detail.** In both 2023 versions the nebula is only slightly lifted above the background. The 2026 version is much brighter, so the fine filaments stand out, along with fainter patches of gas across the frame.
-- **Color.** The 2023 versions are mostly pale gray and dull red. 2026 separates the color into teal, orange and red.
-- **Noise and stars.** For the 2026 version, the stars and the nebula were processed separately and then combined again, the star colors were calibrated against star catalog data, and [GraXpert](https://www.graxpert.com/) was used to reduce noise in the nebula. The stars are also smaller and less dominant. Claude did this by separating the stars from the nebula with StarNet2, brightening the nebula on its own, then slightly shrinking the stars before adding them back.
+<table class="versions">
+<thead>
+<tr><th scope="col">Difference</th><th scope="col">2023 edit</th><th scope="col">2023 revision</th><th scope="col">2026 reprocess</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Background</th><td data-label="2023 edit">Bright, gray-blue sky.</td><td data-label="2023 revision">Darker, but still uneven.</td><td data-label="2026 reprocess">Even, near-black sky.</td></tr>
+<tr><th scope="row">Brightness and detail</th><td data-label="2023 edit">Nebula only slightly lifted above the background.</td><td data-label="2023 revision">Nebula only slightly lifted above the background.</td><td data-label="2026 reprocess">Much brighter, so the fine filaments stand out, along with fainter patches of gas across the frame.</td></tr>
+<tr><th scope="row">Color</th><td data-label="2023 edit">Mostly pale gray and dull red.</td><td data-label="2023 revision">Mostly pale gray and dull red.</td><td data-label="2026 reprocess">Separated into teal, orange and red.</td></tr>
+<tr><th scope="row">Noise and stars</th><td data-label="2023 edit">No star removal. No GraXpert.</td><td data-label="2023 revision">Star removal. No GraXpert.</td><td data-label="2026 reprocess">Stars separated from the nebula with StarNet2, each processed on its own, then combined again. Star colors calibrated against star catalog data. <a href="https://www.graxpert.com/">GraXpert</a> used to reduce noise in the nebula. Stars slightly shrunk, so they are smaller and less dominant.</td></tr>
+</tbody>
+</table>
 
 ## How did the stars shrink so much in the 2026 version?
 
