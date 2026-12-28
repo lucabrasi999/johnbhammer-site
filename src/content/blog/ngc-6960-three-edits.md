@@ -37,7 +37,7 @@ I shot the data over two nights, July 19 and 21, 2023, at ISO 800:
 - **Flats:** 39 frames
 - **Bias:** 40 frames
 
-For the 2026 reprocess I used 80 of the 100 lights, about 4 hours. I left out 20 that were soft, had trailed stars or showed too few stars.
+I leveraged Claude for the 2026 reprocess. It used only 80 of the 100 lights, and left out 20 that were soft, had trailed stars or showed too few stars.
 
 ## 2023: still learning Siril
 
