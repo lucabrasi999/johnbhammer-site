@@ -37,6 +37,8 @@ date: 2026-12-20
 Write in Markdown here.
 ```
 
+The front page shows the newest post and the two before it, newest first, with no extra step. To give a post a picture there, add `cover: '../../assets/blog/photo.jpg'` and a `coverAlt:` description to its front matter.
+
 Set `draft: true` in the front matter to hide a post until it's ready.
 
 ### Adding a photo

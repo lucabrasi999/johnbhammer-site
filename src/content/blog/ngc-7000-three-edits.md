@@ -4,6 +4,8 @@ description: 'The North America Nebula, processed from the same July 2023 data i
 date: 2026-12-17T12:00:00Z
 category: astro
 tags: ['NGC 7000', 'processing', 'Siril', 'GraXpert']
+cover: '../../assets/home/ngc7000-triptych.jpg'
+coverAlt: 'Three versions of NGC 7000, the North America Nebula, side by side: a dim red 2023 crop, an orange-red 2025 reprocess and a pink and gold 2026 reprocess'
 ---
 ![Three versions of NGC 7000, the North America Nebula, side by side: a dim red 2023 crop, an orange-red 2025 reprocess and a pink and gold 2026 reprocess](../../assets/home/ngc7000-triptych.jpg)
 

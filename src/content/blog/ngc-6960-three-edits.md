@@ -4,12 +4,14 @@ description: 'The Western Veil Nebula, processed from the same July 2023 data tw
 date: 2026-12-28T12:00:00Z
 category: astro
 tags: ['NGC 6960', 'processing', 'Siril', 'GraXpert']
+cover: '../../assets/blog/ngc6960-triptych.jpg'
+coverAlt: 'Three versions of NGC 6960, the Western Veil Nebula, side by side: a dim 2023 edit, a brighter 2023 revision on a gray-blue sky and a teal and orange 2026 reprocess on a near-black sky'
 ---
 ![Three versions of NGC 6960, the Western Veil Nebula, side by side: a dim 2023 edit, a brighter 2023 revision on a gray-blue sky and a teal and orange 2026 reprocess on a near-black sky](../../assets/blog/ngc6960-triptych.jpg)
 
 *Left to right: my 2023 edit, my 2023 revision and my 2026 reprocess with Claude. All three are cropped here to the brightest part of the nebula.*
 
-One of the goals of this blog is to show how my processing has improved over time, so here is a second example, after [NGC 7000](/blog/ngc-7000-three-edits/). Below are three versions of NGC 6960, the Western Veil Nebula. All three start from the same data, which I captured in July 2023 with my DSLR rig. Each one is a different edit of that data.
+To follow up on my post about [NGC 7000](/blog/ngc-7000-three-edits/), here is my progression with NGC 6960. Below are three versions of NGC 6960, the Western Veil Nebula. All three start from the same data, which I captured in July 2023 with my DSLR rig. Each one is a different edit of that data.
 
 ## The imaging train
 
