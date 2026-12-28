@@ -11,7 +11,7 @@ coverAlt: 'Three versions of NGC 6960, the Western Veil Nebula, side by side: a 
 
 *Left to right: my 2023 edit, my 2023 revision and my 2026 reprocess with Claude. All three are cropped here to the brightest part of the nebula.*
 
-To follow up on my post about [NGC 7000](/blog/ngc-7000-three-edits/), here is my progression with NGC 6960. Below are three versions of NGC 6960, the Western Veil Nebula. All three start from the same data, which I captured in July 2023 with my DSLR rig. Each one is a different edit of that data.
+To follow up on my post about [NGC 7000](/blog/ngc-7000-three-edits/), here is my progression with NGC 6960. Below are three versions of NGC 6960, the Western Veil Nebula. All three start from the same data, which I captured in July 2023 with my DSLR rig. Each one is a different edit of that data. For the first two versions, I used [Deep Sky Stacker](https://github.com/deepskystacker/DSS) to stack the images, and I did not use GraXpert. When I started to leverage Claude for the last version, I dropped Deep Sky Stacker and introduced [GraXpert](https://www.graxpert.com/).
 
 ## The imaging train
 
@@ -59,9 +59,9 @@ This version is brighter, but the sky brightened along with the nebula, so the f
 
 [![NGC 6960, my 2026 reprocess with Claude: teal and orange filaments with red patches on a near-black sky](../../assets/blog/ngc6960-2026-reprocess-claude.jpg)](/gallery/ngc6960-2026-reprocess-claude/ "View larger, with object labels")
 
-*My 2026 reprocess with Claude. I still use Siril and GraXpert, but Claude does the heavy lifting, as I described in [How I process my astrophotography images](/blog/my-astrophotography-processing-tools/).*
+*My 2026 reprocess with Claude, which does the heavy lifting now, as I described in [How I process my astrophotography images](/blog/my-astrophotography-processing-tools/).*
 
-For this version, while I still used Siril and GraXpert, I also relied heavily on Claude. It launched and managed both Siril and GraXpert using the command line and it created Python scripts to help refine the image. Image processing is highly mathematical, so it leveraged calculated values, using my input. Sometimes, I would give it commands similar to "Version A is too dark, Version B is too bright. Can you split the difference between them?" And it would figure out how to reprocess.
+For this version, I still used Siril, but I dropped Deep Sky Stacker, introduced GraXpert, and relied heavily on Claude. It launched and managed both Siril and GraXpert using the command line and it created Python scripts to help refine the image. Image processing is highly mathematical, so it leveraged calculated values, using my input. Sometimes, I would give it commands similar to "Version A is too dark, Version B is too bright. Can you split the difference between them?" And it would figure out how to reprocess.
 
 ## What changed
 
